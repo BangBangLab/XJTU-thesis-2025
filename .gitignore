@@ -1,0 +1,43 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.glg
+*.glo
+*.gls
+*.idx
+*.ilg
+*.ind
+*.ist
+*.listing
+*.lof
+*.log
+*.lol
+*.lot
+*.nav
+*.out
+*.run.xml
+*.slg
+*.slo
+*.sls
+*.snm
+*.synctex.gz
+*.toc
+*.toe
+*.vrb
+*.xdv
+*.xdy
+
+# Compiled root outputs (keep Materials/VI/*.pdf and Figures/*.pdf)
+/main.pdf
+/main_beamer.pdf
+build/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

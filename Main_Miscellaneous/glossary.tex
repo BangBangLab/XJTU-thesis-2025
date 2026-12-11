@@ -1,0 +1,41 @@
+% !TeX root = ../main.tex
+% 主要符号表定义（纯 LaTeX3 排序与排版，无需外部 xindy 工具）
+%
+% 规范要求（详见 doc/00-thesis-format-spec-2025.md）：
+% 1. 严格按以下顺序编排（模板会自动按组号 1 -> 2 -> 3 -> 4 -> 5 顺序并按字母/希腊字母顺序排序）：
+%    [1] 拉丁大写字母 (A-Z)
+%    [2] 拉丁小写字母 (a-z)
+%    [3] 希腊大写字母 (Α-Ω)
+%    [4] 希腊小写字母 (α-ω)
+%    [5] 缩略词（需列出中英文全称）
+% 2. 物理量单位一律使用法定计量单位（GB 3100~3102-93），推荐使用 \si{...} 排版。
+% 3. 兼容旧版 \newglossaryentry 与 \newacronym 语法。
+
+% Ⅰ. 拉丁大写字母 (Group 1)
+\addsymbol[1]{$C_v$}{灌水器流量偏差系数}
+\addsymbol[1]{$D$}{管道内径/\si{\milli\meter}}
+\addsymbol[1]{$D_e$}{灌水器流道当量直径/\si{\milli\meter}}
+\addsymbol[1]{$Re$}{雷诺数}
+\addsymbol[1]{$S_q$}{灌水器流量标准偏差}
+\addsymbol[1]{$X$}{流态指数}
+
+% Ⅱ. 拉丁小写字母 (Group 2)
+\addsymbol[2]{$l$}{管长/\si{\meter}}
+\addsymbol[2]{$n$}{迷宫流道单元个数/个}
+\addsymbol[2]{$q$}{灌水器流量/\si{\liter\per\hour}}
+\addsymbol[2]{$q_n$}{灌水器额定流量/\si{\liter\per\hour}}
+\addsymbol[2]{$v$}{流体的运动黏性系数/\si{\meter\squared\per\second}}
+
+% Ⅲ. 希腊大写字母 (Group 3)
+\addsymbol[3]{$\Delta$}{时间采样步长/\si{\second}}
+\addsymbol[3]{$\Omega$}{计算求解域}
+
+% Ⅳ. 希腊小写字母 (Group 4)
+\addsymbol[4]{$\alpha$}{热扩散系数/\si{\meter\squared\per\second}}
+\addsymbol[4]{$\rho$}{流体密度/\si{\kilogram\per\cubic\meter}}
+\addsymbol[4]{$\omega$}{角频率/\si{\radian\per\second}}
+
+% Ⅴ. 缩略词 (Group 5，自动兼容 \newacronym)
+\newacronym[description=计算机科学]{cs}{CS}{Computer Science}
+\newacronym[description=有限元方法]{fem}{FEM}{Finite Element Method}
+\newacronym[description=逻辑卷管理器]{lvm}{LVM}{Logical Volume Manager}

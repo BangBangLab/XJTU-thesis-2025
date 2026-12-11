@@ -1,0 +1,180 @@
+% !TEX program = xelatex
+% !TEX encoding = UTF-8 Unicode
+
+% 注意：请使用 TeX Live 2023 及以上版本（推荐在 TexBang 下使用 XeLaTeX 或 BangTex 引擎编译）
+% WARNING: Please use TeX Live >= 2023 (XeLaTeX / BangTex + Biber).
+
+% 注意：模板根目录 `doc/` 目录内置了完整 2025 版学校官方规范、学科/专业学位类别（领域）目录、
+% 英文标准翻译对照表与盲审/查重清单；根目录 `AGENTS.md` / `CLAUDE.md` 会引导 Coding Agent 自动遵循规范。
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 选择论文的基本类型与编译模式
+%% Select the basic style and compilation mode of this thesis/dissertation
+
+\documentclass[
+    master,     % 必选项：{master, doctor} 此处不区分学术/专业学位，在下方 \degree 与 \category 处区分
+                % Mandatory: {master, doctor}
+    % english,  % 可选项：英文正文请选择此项（中英文题名页、摘要、目录等按校方规范保持不变）
+                % Optional: For English main body
+    % blind,    % 可选项：双盲评审模式。自动隐去题名页作者/导师、答辩委员会页人名/时间/地点
+                %        （并显示「（盲审论文以下内容不填写）」）、致谢正文、答辩决议正文、常规评阅人正文与人数
+                %        注意：若使用研究成果页，请自行按 `doc/04-blind-and-plagiarism-checklist.md` 脱敏成果信息
+    % plgck,    % 可选项：查重模式。仅生成摘要至附录（含），图片以草稿框显示，目录与后置页自动省略声明等项
+    % fancyemptypage, % 可选项：开启后，奇数页对齐插入的空白页仍显示页眉与页码（题名页与答辩委员会页始终空白）
+    % chairnote,      % 可选项：仅草稿核对用，在答辩委员会页第一位委员旁标注「（注：主席）」，终稿打印勿开
+]{XJTU-thesis}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 填写基本信息（自动生成题名页、答辩委员会页、页眉与常规评阅人页）
+%% 请严格对照 `doc/01-academic-subjects-2025.md`、`doc/02-professional-categories-2025.md`
+%% 与 `doc/03-english-standard-translations.md` 填写标准中英文名称。
+
+% 论文标题（中文不超过 35 个汉字；英文注意实词首字母大写规律）
+\title{这是一个不超过三十五个字的关于如何开展某项研究工作的学位论文标题}{Research on a Specific Topic of Engineering and Science in Xi'an Jiaotong University}
+
+% 学位类型与学科 / 类别（领域）设置：
+% 1. 学术型硕士示例（查阅 doc/01-academic-subjects-2025.md 与 doc/03-english-standard-translations.md）：
+\degree[A]{硕士}{Master of Engineering}
+\subject{计算机科学与技术}{Computer Science and Technology}
+
+% 2. 专业型硕士示例（含二级领域，查阅 doc/02-professional-categories-2025.md）：
+% \degree[P]{工程硕士}{Master of Engineering}
+% \category{电子信息}{Electronic Information}
+% \subject{计算机技术}{Computer Technology}
+
+% 3. 专业型硕士示例（无二级领域，如金融、法律、会计、工商管理、翻译等，\subject 留空即不显示括号）：
+% \degree[P]{金融硕士}{Master of Finance}
+% \category{金融}{Master of Finance}
+% \subject{}{}
+
+% 4. 学术型博士示例（document class 请改为 doctor）：
+% \degree[A]{博士}{Doctor of Philosophy}
+% \subject{计算机科学与技术}{Computer Science and Technology}
+
+% 5. 专业型博士示例（document class 请改为 doctor）：
+% \degree[P]{工程博士}{Doctor of Engineering}
+% \category{电子信息}{Electronic Information}
+% \subject{计算机技术}{Computer Technology}
+
+% 可选：英文摘要底部的论文类型标签默认对齐 2021/2025 官方 Word 模板原文 `TYPE OF DISSERTATION:`。
+% 若所在学院明确要求硕士英文摘要写作 `TYPE OF THESIS:`，取消下面一行注释即可一键切换：
+% \setengtypeofthesistitle{THESIS}
+
+% 作者姓名（英文为「名在前，姓在后」，如 Zhengzheng Zheng；若仅有外文名则两个参数均填外文名）
+\author{郑正正}{Zhengzheng Zheng}
+
+% 指导教师姓名与职称（英文职称在前、姓名在后，名在前姓在后）
+\advisor{冯峰}{教授}{Feng Feng}{Prof.}
+
+% 合作导师 或 导师团队（二选一；若同时填写则优先显示合作导师）
+% 认定范围（2025 规范）：
+%   1. 与招生简章中一致的合作导师；
+%   2. CSC 项目的合作导师；
+%   3. 交叉培养项目认定的合作导师。
+% \advisorassociate{陈尘}{副教授}{Chen Chen}{Associate Prof.}
+% \advisorteam{智能计算导师团队}{Intelligent Computing Supervisor Team}
+
+% 论文提交日期（默认当前年月；手动指定时两项均为阿拉伯数字，月份不足两位自动补零）
+% \submitdate[2025][06]
+\submitdate
+
+% 答辩委员会委员（显示顺序与此处一致，第一位为主席；格式：{单位,姓名,职称}）
+\addcommitteemember{西安交通大学,张长长,教授}
+\addcommitteemember{西安理工大学,王旺旺,教授}
+\addcommitteemember{国网陕西经济技术研究院,李力,高工}
+\addcommitteemember{西安交通大学,东方不败,副教授}
+\addcommitteemember{西安交通大学,赵照,研究员}
+
+% 答辩时间（年、月、日，阿拉伯数字）
+\defensedate{2025}{06}{22}
+
+% 答辩地点（涉密论文请填写「西安交通大学」）
+\defenseloc{西安交通大学主楼E座303室}
+
+% 常规评阅人名单（格式：{单位,姓名,职称}）
+\addgeneralreviewer{西安交通大学,张长长,教授}
+\addgeneralreviewer{西安理工大学,王旺旺,教授}
+\addgeneralreviewer{国网陕西经济技术研究院,李力,高工}
+\addgeneralreviewer{西安交通大学,东方不败,副教授}
+\addgeneralreviewer{西安交通大学,赵照,研究员}
+
+% 参考文献与研究成果数据库（参数中不加 .bib 后缀）
+\addreferenceresource{References/reference}
+\addachivementresource{References/achievement}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 如需使用其他宏包，请在此处加载
+%% Add extra packages here if needed
+
+% \usepackage{}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 注意：根据学校官方《编排顺序》，以下 13 个部分的先后顺序不可调整！
+%% 开发撰写阶段可使用 \includeonly 仅编译指定正文小节以提速。
+
+% \includeonly{
+%   Main_Spine/c1,
+%   Main_Spine/c2,
+%   Main_Spine/c3,
+%   Main_Spine/c4,
+%   Main_Spine/c5,
+%   Main_Spine/c6,
+% }
+
+\begin{document}
+% [1] 中、英文题名页
+\thesistitles
+
+% [2] 答辩委员会页
+\thesiscommittes
+
+% [3] 中、英文摘要页（正文内容位于 Main_Miscellaneous/abstract_chs.tex 与 abstract_eng.tex）
+\thesisabstract
+
+% [4] 中、英文目录页
+\thesistableofcontens
+
+% [5] 主要符号表（符号定义位于 Main_Miscellaneous/glossary.tex，无需外部 xindy 工具）
+\thesisglossarylist
+
+% [6] 正文（从绪论到结论）
+\thesisbodybegin
+\include{Main_Spine/c1}
+\include{Main_Spine/c2}
+\include{Main_Spine/c3}
+\include{Main_Spine/c4}
+\include{Main_Spine/c5}
+\include{Main_Spine/c6}
+\thesisbodyend
+
+% [7] 致谢（内容位于 Main_Miscellaneous/acknowledegment.tex）
+\thesisacknowledegment
+
+% [8] 参考文献（符合 GB/T 7714-2015：中文条目全角标点、英文条目半角标点）
+%     附加 [onepage] 可在文末附一超大单页列出全部参考文献便于复制到学位论文系统
+\thesisbibliography
+% \thesisbibliography[onepage]
+
+% [9] 附录（无附录时可直接注释本命令；参数不加 .tex 后缀）
+\thesisappendix{Main_Miscellaneous/appendix_a,
+                Main_Miscellaneous/appendix_b}
+
+% [10] 攻读学位期间取得的研究成果
+%      [auto] 自动读取 \addachivementresource 指定的 .bib 文件（AUTHOR+an={X=highlight} 自动加粗作者）
+%      不加 [auto] 则读取 Main_Miscellaneous/achievement.tex（盲审时建议改用手写脱敏版）
+% \thesisachivements
+\thesisachivements[auto]
+
+% [11] 答辩委员会会议决议（内容位于 Main_Miscellaneous/decision.tex）
+\thesisdecision
+
+% [12] 常规评阅人名单（参数1：总评阅专家数；参数2：其中常规评阅人数）
+\thesisreviewers{7}{5}
+
+% [13] 学位论文独创性声明与知识产权权属声明（单独附在最后，无页眉页脚与页码）
+\thesisdeclarations
+
+\end{document}
