@@ -150,7 +150,7 @@ XJTU-thesis-2025/
 二者按学校规定只能选择其一（若同时填写则优先显示合作导师）：
 
 ```latex
-\advisor{白秀秀}{教授}{Xiuxiu Bai}{Prof.}
+\advisor{白秀秀}{副教授}{Xiuxiu Bai}{Associate Prof.}
 % \advisorassociate{陈尘}{副教授}{Chen Chen}{Associate Prof.}
 % \advisorteam{智能计算导师团队}{Intelligent Computing Supervisor Team}
 ```
