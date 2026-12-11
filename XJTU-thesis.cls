@@ -261,146 +261,82 @@
 \linespread{1.296}
 
 %%% Cross-platform font auto-detection without ifplatform / -shell-escape %%%
-%%% 跨平台纯 XeTeX 字体自动探测（Windows / macOS / Linux，零 mktextfm、零字体警告） %%%
+%%% 零开销跨平台字体探测（通过纯 TeX 文件路径识别 OS，避免慢速 Fontconfig 失配扫描） %%%
 
-\newif\ifxjtu@fontfound
-\newcommand{\xjtu@checksysfont}[1]{%
-  \begingroup
-    \suppressfontnotfounderror=1\relax
-    \font\xjtu@testfont="#1/OT" at 10pt\relax
-    \ifx\xjtu@testfont\nullfont
-      \global\xjtu@fontfoundfalse
-    \else
-      \global\xjtu@fontfoundtrue
-    \fi
-  \endgroup
-}
-\newcommand{\xjtu@IfSysFontExistsTF}[3]{%
-  \xjtu@checksysfont{#1}%
-  \ifxjtu@fontfound #2\else #3\fi
-}
+\newif\ifxjtu@iswin  \xjtu@iswinfalse
+\newif\ifxjtu@ismac  \xjtu@ismacfalse
 
-% 宋体 (Main CJK Font)
-\xjtu@IfSysFontExistsTF{SimSun}{%
-  \setCJKmainfont[AutoFakeBold=2.5,AutoFakeSlant=0.2]{SimSun}%
-  \setCJKfamilyfont{zhsong}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{SimSun}%
-  \newfontfamily{\songti@letter}{SimSun}%
-}{%
-  \xjtu@IfSysFontExistsTF{Songti SC}{%
-    \setCJKmainfont[AutoFakeBold=2.5,AutoFakeSlant=0.2]{Songti SC}%
-    \setCJKfamilyfont{zhsong}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{Songti SC}%
-    \newfontfamily{\songti@letter}{Songti SC}%
-  }{%
-    \IfFontExistsTF{FandolSong-Regular.otf}{%
-      \defaultCJKfontfeatures{}%
-      \setCJKmainfont[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,AutoFakeSlant=0.2]{FandolSong}%
-      \setCJKfamilyfont{zhsong}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,AutoFakeSlant=0.2]{FandolSong}%
-      \newfontfamily{\songti@letter}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold]{FandolSong}%
+\IfFileExists{C:/Windows/Fonts/simsun.ttc}{\xjtu@iswintrue}{%
+  \IfFileExists{C:/Windows/Fonts/simsun.ttf}{\xjtu@iswintrue}{}%
+}
+\unless\ifxjtu@iswin
+  \IfFileExists{/System/Library/CoreServices/SystemVersion.plist}{\xjtu@ismactrue}{}%
+\fi
+
+\ifxjtu@iswin
+  % Windows 原生字体
+  \setCJKmainfont[AutoFakeBold=2.5,AutoFakeSlant=0.2]{SimSun}
+  \setCJKfamilyfont{zhsong}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{SimSun}
+  \newfontfamily{\songti@letter}{SimSun}
+  \setCJKsansfont[AutoFakeBold=2.5,AutoFakeSlant=0.2]{SimHei}
+  \setCJKfamilyfont{zhhei}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{SimHei}
+  \newfontfamily{\heiti@letter}{SimHei}
+  \setCJKfamilyfont{zhkai}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{KaiTi}
+  \newfontfamily{\kaiti@letter}{KaiTi}
+  \setCJKfamilyfont{zhfs}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{FangSong}
+  \setCJKmonofont[AutoFakeBold=2.5,AutoFakeSlant=0.2]{FangSong}
+  \setmainfont{Times New Roman}
+\else
+  \ifxjtu@ismac
+    % macOS 原生字体
+    \setCJKmainfont[AutoFakeBold=2.5,AutoFakeSlant=0.2]{Songti SC}
+    \setCJKfamilyfont{zhsong}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{Songti SC}
+    \newfontfamily{\songti@letter}{Songti SC}
+    \setCJKsansfont[AutoFakeBold=2.5,AutoFakeSlant=0.2]{STHeiti}
+    \setCJKfamilyfont{zhhei}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{STHeiti}
+    \newfontfamily{\heiti@letter}{STHeiti}
+    \setCJKfamilyfont{zhkai}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{STKaiti}
+    \newfontfamily{\kaiti@letter}{STKaiti}
+    \setCJKfamilyfont{zhfs}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{STFangsong}
+    \setCJKmonofont[AutoFakeBold=2.5,AutoFakeSlant=0.2]{STFangsong}
+    \setmainfont{Times New Roman}
+  \else
+    % Linux / TeX Live 跨平台内置字体（直连 OTF 路径，零 Fontconfig 失配与零警告）
+    \defaultCJKfontfeatures{}
+    \setCJKmainfont[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,AutoFakeSlant=0.2]{FandolSong}
+    \setCJKfamilyfont{zhsong}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,AutoFakeSlant=0.2]{FandolSong}
+    \newfontfamily{\songti@letter}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold]{FandolSong}
+    \setCJKsansfont[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,AutoFakeSlant=0.2]{FandolHei}
+    \setCJKfamilyfont{zhhei}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,AutoFakeSlant=0.2]{FandolHei}
+    \newfontfamily{\heiti@letter}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold]{FandolHei}
+    \setCJKfamilyfont{zhkai}[Extension=.otf,UprightFont=*-Regular,AutoFakeBold=2.5,AutoFakeSlant=0.2]{FandolKai}
+    \newfontfamily{\kaiti@letter}[Extension=.otf,UprightFont=*-Regular]{FandolKai}
+    \setCJKfamilyfont{zhfs}[Extension=.otf,UprightFont=*-Regular,AutoFakeBold=2.5,AutoFakeSlant=0.2]{FandolFang}
+    \setCJKmonofont[Extension=.otf,UprightFont=*-Regular,AutoFakeBold=2.5,AutoFakeSlant=0.2]{FandolFang}
+    \IfFontExistsTF{XITS-Regular.otf}{%
+      \setmainfont[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]{XITS}%
     }{%
-      \setCJKmainfont[AutoFakeBold=2.5,AutoFakeSlant=0.2]{Noto Serif CJK SC}%
-      \setCJKfamilyfont{zhsong}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{Noto Serif CJK SC}%
-      \newfontfamily{\songti@letter}{Noto Serif CJK SC}%
-    }%
-  }%
-}
-
-% 黑体 (Sans CJK Font)
-\xjtu@IfSysFontExistsTF{SimHei}{%
-  \setCJKsansfont[AutoFakeBold=2.5,AutoFakeSlant=0.2]{SimHei}%
-  \setCJKfamilyfont{zhhei}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{SimHei}%
-  \newfontfamily{\heiti@letter}{SimHei}%
-}{%
-  \xjtu@IfSysFontExistsTF{STHeiti}{%
-    \setCJKsansfont[AutoFakeBold=2.5,AutoFakeSlant=0.2]{STHeiti}%
-    \setCJKfamilyfont{zhhei}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{STHeiti}%
-    \newfontfamily{\heiti@letter}{STHeiti}%
-  }{%
-    \IfFontExistsTF{FandolHei-Regular.otf}{%
-      \setCJKsansfont[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,AutoFakeSlant=0.2]{FandolHei}%
-      \setCJKfamilyfont{zhhei}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,AutoFakeSlant=0.2]{FandolHei}%
-      \newfontfamily{\heiti@letter}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold]{FandolHei}%
-    }{%
-      \setCJKsansfont[AutoFakeBold=2.5,AutoFakeSlant=0.2]{Noto Sans CJK SC}%
-      \setCJKfamilyfont{zhhei}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{Noto Sans CJK SC}%
-      \newfontfamily{\heiti@letter}{Noto Sans CJK SC}%
-    }%
-  }%
-}
-
-% 楷体 (KaiTi)
-\xjtu@IfSysFontExistsTF{KaiTi}{%
-  \setCJKfamilyfont{zhkai}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{KaiTi}%
-  \newfontfamily{\kaiti@letter}{KaiTi}%
-}{%
-  \xjtu@IfSysFontExistsTF{STKaiti}{%
-    \setCJKfamilyfont{zhkai}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{STKaiti}%
-    \newfontfamily{\kaiti@letter}{STKaiti}%
-  }{%
-    \IfFontExistsTF{FandolKai-Regular.otf}{%
-      \setCJKfamilyfont{zhkai}[Extension=.otf,UprightFont=*-Regular,AutoFakeBold=2.5,AutoFakeSlant=0.2]{FandolKai}%
-      \newfontfamily{\kaiti@letter}[Extension=.otf,UprightFont=*-Regular]{FandolKai}%
-    }{%
-      \setCJKfamilyfont{zhkai}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold]{FandolSong}%
-      \newfontfamily{\kaiti@letter}[Extension=.otf,UprightFont=*-Regular]{FandolSong}%
-    }%
-  }%
-}
-
-% 仿宋 (FangSong)
-\xjtu@IfSysFontExistsTF{FangSong}{%
-  \setCJKfamilyfont{zhfs}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{FangSong}%
-  \setCJKmonofont[AutoFakeBold=2.5,AutoFakeSlant=0.2]{FangSong}%
-}{%
-  \xjtu@IfSysFontExistsTF{STFangsong}{%
-    \setCJKfamilyfont{zhfs}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{STFangsong}%
-    \setCJKmonofont[AutoFakeBold=2.5,AutoFakeSlant=0.2]{STFangsong}%
-  }{%
-    \IfFontExistsTF{FandolFang-Regular.otf}{%
-      \setCJKfamilyfont{zhfs}[Extension=.otf,UprightFont=*-Regular,AutoFakeBold=2.5,AutoFakeSlant=0.2]{FandolFang}%
-      \setCJKmonofont[Extension=.otf,UprightFont=*-Regular,AutoFakeBold=2.5,AutoFakeSlant=0.2]{FandolFang}%
-    }{%
-      \setCJKfamilyfont{zhfs}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold]{FandolSong}%
-      \setCJKmonofont[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold]{FandolSong}%
-    }%
-  }%
-}
+      \setmainfont{Liberation Serif}%
+    }
+  \fi
+\fi
 
 \providecommand{\songti}{\CJKfamily{zhsong}}
 \providecommand{\heiti}{\CJKfamily{zhhei}}
 \providecommand{\kaiti}{\CJKfamily{zhkai}}
 \providecommand{\fangsong}{\CJKfamily{zhfs}}
 
-% 西文正文字体 (Times New Roman / XITS / Liberation Serif)
-\xjtu@IfSysFontExistsTF{Times New Roman}{%
-  \setmainfont{Times New Roman}%
-}{%
-  \IfFontExistsTF{XITS-Regular.otf}{%
-    \setmainfont[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]{XITS}%
-  }{%
-    \setmainfont{Liberation Serif}%
-  }%
-}
-
-% 等宽字体 (用于源码排版，避免缺失粗斜体警告)
-\xjtu@IfSysFontExistsTF{Liberation Mono}{%
-  \setmonofont{Liberation Mono}%
-}{%
-  \xjtu@IfSysFontExistsTF{DejaVu Sans Mono}{%
-    \setmonofont{DejaVu Sans Mono}%
-  }{}%
-}
+% 等宽字体（优先直连系统/TeX Live 路径，避免多余字体搜索）
+\IfFileExists{/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf}{%
+  \setmonofont[Path=/usr/share/fonts/truetype/liberation/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]{LiberationMono}%
+}{}
 
 % 数学字体 (XITS Math)
 \IfFontExistsTF{XITSMath-Regular.otf}{%
   \setmathfont[Extension=.otf,BoldFont=XITSMath-Bold]{XITSMath-Regular}%
   \setmathfont[Extension=.otf,BoldFont=XITSMath-Bold,range={\mathcal,\mathbfcal},StylisticSet=1]{XITSMath-Regular}%
 }{%
-  \xjtu@IfSysFontExistsTF{XITS Math}{%
-    \setmathfont{XITS Math}%
-    \setmathfont[range={\mathcal,\mathbfcal},StylisticSet=1]{XITS Math}%
-  }{%
-    \setmathfont{Latin Modern Math}%
-  }%
+  \setmathfont{Latin Modern Math}%
 }
 
 
@@ -756,12 +692,19 @@
 %%% 脚注（1/4 版面宽细线 + 跨平台无上限带圈编号 + 摘要五号资助脚注） %%%
 \RequirePackage[flushmargin,bottom,perpage]{footmisc}
 
-\DeclareRobustCommand{\xjtu@circlednum}[1]{%
+\DeclareRobustCommand{\xjtu@circlednum@tikz}[1]{%
   \tikz[baseline=(xjtu@fnchar.base)]{%
     \node[shape=circle,draw=black,inner sep=0.25pt,minimum size=1.05em,line width=0.38pt] (xjtu@fnchar) {%
       \scalebox{0.68}{\rmfamily\upshape\mdseries #1}%
     };%
   }%
+}
+\DeclareRobustCommand{\xjtu@circlednum}[1]{%
+  \ifnum#1<11
+    {\songti\char\numexpr"245F+#1\relax}%
+  \else
+    \xjtu@circlednum@tikz{#1}%
+  \fi
 }
 \renewcommand{\thefootnote}{\xjtu@circlednum{\arabic{footnote}}}
 
@@ -886,6 +829,7 @@
 \RequirePackage{newfloat}
 
 \RequirePackage{multicol}
+\RequirePackage{longtable}
 \RequirePackage{tabularray}
 \UseTblrLibrary{booktabs}
 
@@ -1722,24 +1666,21 @@
       {
         \tl_set:Nn \l_xjtu_sym_table_tl
           {
-            \begin{longtblr}[
-              label = none,
-              entry = none,
-            ]{
-              width = \textwidth,
-              colspec = {Q[l,m,wd=0.22\textwidth]X[l,m]},
-              column{1} = {leftsep=1em,rightsep=0.5em},
-              column{2} = {leftsep=0pt,rightsep=0pt},
-              rowsep = 2.5pt,
-              rows = {font=\xiaosi},
-            }
+            \begingroup
+            \xiaosi
+            \renewcommand{\arraystretch}{1.25}
+            \setlength{\LTleft}{0pt}
+            \setlength{\LTright}{0pt}
+            \setlength{\LTpre}{0pt}
+            \setlength{\LTpost}{0pt}
+            \begin{longtable}{@{\hspace{1em}}p{0.20\textwidth}@{\hspace{0.5em}}p{\dimexpr\textwidth-1.5em-0.20\textwidth\relax}@{}}
           }
         \xjtu_sym_emit_group:N \g_xjtu_sym_grp_i_seq
         \xjtu_sym_emit_group:N \g_xjtu_sym_grp_ii_seq
         \xjtu_sym_emit_group:N \g_xjtu_sym_grp_iii_seq
         \xjtu_sym_emit_group:N \g_xjtu_sym_grp_iv_seq
         \xjtu_sym_emit_group:N \g_xjtu_sym_grp_v_seq
-        \tl_put_right:Nn \l_xjtu_sym_table_tl { \end{longtblr} }
+        \tl_put_right:Nn \l_xjtu_sym_table_tl { \end{longtable}\endgroup }
         \tl_use:N \l_xjtu_sym_table_tl
       }
   }
