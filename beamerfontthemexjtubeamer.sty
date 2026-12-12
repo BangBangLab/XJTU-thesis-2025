@@ -38,22 +38,26 @@
 \setbeamerfont{footnote}{size=\scriptsize}
 
 \IfFontExistsTF{SimSun}{%
-  \setCJKmainfont[AutoFakeBold=true]{SimSun}%
-  \setCJKsansfont[AutoFakeBold=false]{SimHei}%
-  \IfFontExistsTF{STKaiti}{\newfontfamily{\kaiti}{STKaiti}}{\newfontfamily{\kaiti}{KaiTi}}%
+  \setCJKmainfont[AutoFakeBold=2.5,AutoFakeSlant=0.2]{SimSun}%
+  \setCJKsansfont[AutoFakeBold=false,AutoFakeSlant=0.2]{SimHei}%
+  \IfFontExistsTF{STKaiti}{%
+    \newCJKfontfamily{\kaiti}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{STKaiti}%
+  }{%
+    \newCJKfontfamily{\kaiti}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{KaiTi}%
+  }%
 }{%
   \IfFontExistsTF{Songti SC}{%
-    \setCJKmainfont[AutoFakeBold=true]{Songti SC}%
-    \setCJKsansfont[AutoFakeBold=false]{Heiti SC}%
-    \newfontfamily{\kaiti}{Kaiti SC}%
+    \setCJKmainfont[AutoFakeBold=2.5,AutoFakeSlant=0.2]{Songti SC}%
+    \setCJKsansfont[AutoFakeBold=false,AutoFakeSlant=0.2]{Heiti SC}%
+    \newCJKfontfamily{\kaiti}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{Kaiti SC}%
   }{%
-    \setCJKmainfont[AutoFakeBold=true]{FandolSong-Regular.otf}%
+    \setCJKmainfont[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,AutoFakeSlant=0.2]{FandolSong}%
     \IfFontExistsTF{Source Han Sans SC}{%
       \setCJKsansfont[AutoFakeBold=false]{Source Han Sans SC}%
     }{%
-      \setCJKsansfont[AutoFakeBold=true]{FandolHei-Regular.otf}%
+      \setCJKsansfont[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,AutoFakeSlant=0.2]{FandolHei}%
     }%
-    \newCJKfontfamily{\kaiti}{FandolKai-Regular.otf}%
+    \newCJKfontfamily{\kaiti}[Extension=.otf,UprightFont=*-Regular,AutoFakeBold=2.5,AutoFakeSlant=0.2]{FandolKai}%
   }%
 }
 \setmainfont{XITS}
