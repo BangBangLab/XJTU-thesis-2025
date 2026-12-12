@@ -72,12 +72,22 @@
 \DeclareOption{plgck}          {\thesis@plgcktrue}
 \DeclareOption{fancyemptypage} {\thesis@fancyemptypagetrue}
 \DeclareOption{chairnote}      {\thesis@chairnotetrue}
+\DeclareOption{example}        {\thesis@demotrue}
+% 兼容旧名 demo，但避免该全局选项透传给 graphicx 导致插图被替换为黑块
 \DeclareOption{demo}           {\thesis@demotrue}
 
 \DeclareOption*{%
   \PassOptionsToClass{\CurrentOption}{book}
 }
 \ProcessOptions\relax
+
+% 防止用户误写 demo 类选项时被 LaTeX2e 全局透传给 graphicx（graphicx 的 demo 选项会把所有插图画成黑块）
+\ExplSyntaxOn
+\clist_if_exist:NT \@classoptionslist
+  { \clist_remove_all:Nn \@classoptionslist { demo } }
+\clist_if_exist:NT \@raw@classoptionslist
+  { \clist_remove_all:Nn \@raw@classoptionslist { demo } }
+\ExplSyntaxOff
 
 \LoadClass[12pt,twoside,openany]{book}
 \iftyp@slide\relax\else
@@ -618,19 +628,19 @@
     \tl_clear:N \l_xjtu_box_title_tl
     \keys_set:nn { xjtu / demobox } { #1 }
     \par\medskip\noindent
-    \begin{lrbox}{\xjtu@demobox@save}%
-      \begin{minipage}{\dimexpr\linewidth - 2\fboxsep - 2\fboxrule\relax}%
-        \tl_if_empty:NF \l_xjtu_box_title_tl
-          {
-            {\bfseries\color{\l_xjtu_box_frame_tl}\l_xjtu_box_title_tl}\par
-            \smallskip
-          }
-  }{%
-      \end{minipage}%
-    \end{lrbox}%
     \begingroup
       \fboxsep=6pt
       \fboxrule=0.8pt
+      \begin{lrbox}{\xjtu@demobox@save}%
+        \begin{minipage}{\dimexpr\linewidth - 2\fboxsep - 2\fboxrule\relax}%
+          \tl_if_empty:NF \l_xjtu_box_title_tl
+            {
+              {\bfseries\color{\l_xjtu_box_frame_tl}\l_xjtu_box_title_tl}\par
+              \smallskip
+            }
+  }{%
+        \end{minipage}%
+      \end{lrbox}%
       \fcolorbox{\l_xjtu_box_frame_tl}{\l_xjtu_box_bg_tl}{\usebox{\xjtu@demobox@save}}%
     \endgroup
     \par\medskip
@@ -651,11 +661,16 @@
 
   \newcommand{\xjtu@demo@after}{%
     \par\noindent
-    \fboxsep=6pt\fcolorbox{black!20}{white}{%
-      \begin{minipage}{\dimexpr\linewidth - 2\fboxsep - 2\fboxrule\relax}%
-        \input{\xjtu@demo@file}%
-      \end{minipage}%
-    }\par\smallskip
+    \begingroup
+      \fboxsep=6pt
+      \fboxrule=0.4pt
+      \fcolorbox{black!20}{white}{%
+        \begin{minipage}{\dimexpr\linewidth - 2\fboxsep - 2\fboxrule\relax}%
+          \input{\xjtu@demo@file}%
+        \end{minipage}%
+      }%
+    \endgroup
+    \par\smallskip
   }
 
   \lstnewenvironment{texcodeonly}[2][]{%

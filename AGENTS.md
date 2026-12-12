@@ -40,7 +40,7 @@
 
 为确保整篇论文在正文增长至 50~150 页后仍保持极速编译与秒级增量预览，编辑论文时请严格遵守以下性能约定：
 
-1. **正式写作时关闭 `demo` 选项**：清空示例章节开始撰写正式论文后，在 `main.tex` 的 `\documentclass[...]` 中注释或删除 `demo`，避免定义示例演示宏。
+1. **正式写作时关闭 `example` 选项**：清空示例章节开始撰写正式论文后，在 `main.tex` 的 `\documentclass[...]` 中注释或删除 `example`，避免定义示例演示宏。
 2. **表格优先使用原生三线表，避免滥用 `tabularray` (`tblr`/`longtblr`)**：
    - `tabularray` 完全由 LaTeX3 宏展开实现，单张大表耗时比原生 `tabularx`+`booktabs`/`longtable` 慢 10~15 倍；
    - 普通三线表一律使用 `\begin{tabularx}{\textwidth}{...}` + `\toprule`/`\midrule`/`\bottomrule`（内置列类型 `Y` 居中、`L` 左对齐、`R` 右对齐）；
