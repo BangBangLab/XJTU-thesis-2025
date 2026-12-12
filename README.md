@@ -244,13 +244,13 @@ latexmk -xelatex -interaction=nonstopmode main.tex
 - **CPU 主频**：基础主频 2.45 GHz，最高睿频 3.53 GHz（`lscpu` 实测 `CPU max MHz: 3530.49`；TeX 排版为单线程负载）
 - **TeX 环境**：TeX Live 2023（`XeLaTeX` / `BangTex 0.1.0` + `Biber 2.19`）
 
-在上述环境下，我们对完整 50 页示例论文（`example` 开启）与真实正式写作论文（关闭 `example`，含 6 章中文正文、18 个公式、18 张原生三线表与完整前后置页，共 33 页）进行了全流程实测，全部 8 种模式均达到 **0 Error / 0 Warning**：
+在上述环境下，我们对完整 49 页示例论文（`example` 开启）与真实正式写作论文（关闭 `example`，含 6 章中文正文、18 个公式、18 张原生三线表与完整前后置页，共 33 页）进行了全流程实测，全部 8 种模式均达到 **0 Error / 0 Warning / 0 Overfull**：
 
-| 编译引擎与场景 | 优化前 2021/初版模板（`latexmk` 4 遍） | 50 页完整示例冷全量（`latexmk` 3 遍+Biber） | 33 页正式论文冷全量（关闭 `example`） | 交互快编（全文 / 单章 `\includeonly`） | 编译错误 / 警告 |
+| 编译引擎与场景 | 优化前 2021/初版模板（`latexmk` 4 遍） | 49 页完整示例冷全量（`latexmk` 3 遍+Biber） | 33 页正式论文冷全量（关闭 `example`） | 交互快编（全文 / 单章 `\includeonly`） | 编译错误 / 警告 |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **XeLaTeX**（命令行） | 42.49s | **12.36s**（3.44x） | **10.96s** | ~3.6s / ~2.6s | **0 Error / 0 Warning** |
 | **BangTex**（命令行） | 37.81s | **11.22s**（3.37x） | **10.01s** | ~3.4s / ~2.4s | **0 Error / 0 Warning** |
-| **TexBang + BangTex**（含导言区 `.fmt` 缓存与沙箱） | - | **11.51s**（首编含后台预热 1.96s） | **10.36s**（首编含后台预热 1.95s） | 50p：**1.96s** / **0.85s**<br>33p：**1.54s** / **0.72s** | **0 Error / 0 Warning** |
+| **TexBang + BangTex**（含导言区 `.fmt` 缓存与沙箱） | - | **11.61s**（首编含后台预热 1.96s） | **10.36s**（首编含后台预热 1.95s） | 49p：**1.93s** / **0.87s**<br>33p：**1.54s** / **0.72s** | **0 Error / 0 Warning** |
 
 > 正式撰写论文时，请在 `main.tex` 中注释 `example` 选项，优先使用模板内置的 `tabularx` + `booktabs`（三线表）与 `longtable` + `\xjtulongtableconthead`（跨页续表），并保持正文按章 `\include{Main_Spine/...}` 组织；详见 [`AGENTS.md`](AGENTS.md) 第 3 节。
 
