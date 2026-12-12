@@ -41,22 +41,20 @@
 按照要求，正文最多应具有七个层级。其中，为了方便中英目录的生成，模板重新定义了前三级标题的命令，并新增了第六级的命令。注意，不论正文主体语言是否为英文，标题顺序均为先中后英（前三级）。
 
 \begin{table}[H]
-  \begin{tblr}{
-    colspec={X[c]X[c]},
-    verb
-  }
+  \centering
+  \begin{tabularx}{\textwidth}{YY}
     \toprule
       层级 & 命令 \\
     \midrule
-      0  & \verb|\xchapter{Chs}{Eng}| \\
-      1  & \verb|\xsection{Chs}{Eng}| \\
-      2  & \verb|\xsubsection{Chs}{Eng}| \\
-      3  & \verb|\subsubsection{Chs/Eng}| \\
-      4  & \verb|\paragraph{Chs/Eng}| \\
-      5  & \verb|\subparagraph{Chs/Eng}| \\
-      6  & \verb|\subsubparagraph{Chs/Eng}| \\
+      0  & \texttt{\textbackslash xchapter\{Chs\}\{Eng\}} \\
+      1  & \texttt{\textbackslash xsection\{Chs\}\{Eng\}} \\
+      2  & \texttt{\textbackslash xsubsection\{Chs\}\{Eng\}} \\
+      3  & \texttt{\textbackslash subsubsection\{Chs/Eng\}} \\
+      4  & \texttt{\textbackslash paragraph\{Chs/Eng\}} \\
+      5  & \texttt{\textbackslash subparagraph\{Chs/Eng\}} \\
+      6  & \texttt{\textbackslash subsubparagraph\{Chs/Eng\}} \\
     \bottomrule
-  \end{tblr}
+  \end{tabularx}
 \end{table}
 
 示例如下：
@@ -197,10 +195,8 @@
 本模板通过\clist[columbiablue]{thmtools}宏包定义了以下环境，其中\textbf{证明}环境默认具有缩进，没有编号，同时使用\clist{\qedhere}结束证明，其他环境样式一致。
 
 \begin{table}[H]
-  \begin{tblr}{
-    colspec={*{6}{X[c]}},
-    vline{4},
-  }
+  \centering
+  \begin{tabularx}{\textwidth}{YYY|YYY}
   \toprule
     环境 & 英文名称 & 中文名称 & 环境 & 英文名称 & 中文名称 \\
   \midrule
@@ -211,7 +207,7 @@
     assumption & Assumption & 假设 & remark & Remark & 注 \\
     problem & Problem & 问题 & conjecture & Conjecture & 猜想 \\
   \bottomrule
-  \end{tblr}
+  \end{tabularx}
 \end{table}
 
 
@@ -264,12 +260,12 @@
 
 \xsection{正文}{Text}
 
-\zhlipsum[1]
+本节展示常规中文正文段落的版式与行距效果。学位论文正文应逻辑严密、论述充分、用词规范，物理量与计量单位遵循国家法定标准。在正式撰写学位论文时，建议在 \clist{main.tex} 中注释 \clist{demo} 类选项并删除示例章节，即可启用极简高速核心。
 
 \xsubsection{正文}{Text}
 
-\zhlipsum[2]
+当正文章节内容较长时，保持各章通过 \clist{\include{Main_Spine/cX}} 独立组织，可在支持单章增量预览的编辑器（如 TexBang）中自动启用 \clist{\includeonly} 并跳过前后置页，实现秒级预览反馈。
 
 \xsubsection{正文}{Text}
 
-\zhlipsum[3]
+正文图表与公式均按章连续编号，交叉引用建议统一使用 \clist{\cref{label}} 自动生成标准中文或英文前缀，确保终稿格式整洁一致。

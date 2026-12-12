@@ -42,9 +42,9 @@
 %%% 文档类信息 %%%
 \NeedsTeXFormat{LaTeX2e}
 \RequirePackage{expl3}
-\ProvidesClass{XJTU-thesis}[2026/05/01 2.0.0 Xi'an Jiaotong University Thesis Template (2025 Standard)]
+\ProvidesClass{XJTU-thesis}[2026/05/01 2.1.0 Xi'an Jiaotong University Thesis Template (2025 Standard)]
 \def\xjtuthesis{XJTU-thesis}
-\def\meta@version{2.0.0}
+\def\meta@version{2.1.0}
 \def\metaversion{\meta@version}
 
 
@@ -61,6 +61,7 @@
 \newif\ifthesis@fancyemptypage \thesis@fancyemptypagefalse
 \newif\ifthesis@chairnote     \thesis@chairnotefalse
 \newif\ifthesis@profdegree    \thesis@profdegreefalse
+\newif\ifthesis@demo          \thesis@demofalse
 
 \DeclareOption{report}         {\typ@reporttrue}
 \DeclareOption{bachelor}       {\typ@bachelortrue}
@@ -71,6 +72,7 @@
 \DeclareOption{plgck}          {\thesis@plgcktrue}
 \DeclareOption{fancyemptypage} {\thesis@fancyemptypagetrue}
 \DeclareOption{chairnote}      {\thesis@chairnotetrue}
+\DeclareOption{demo}           {\thesis@demotrue}
 
 \DeclareOption*{%
   \PassOptionsToClass{\CurrentOption}{book}
@@ -107,8 +109,8 @@
 
 
 %%% color %%%
-%%% 颜色 %%%
-\RequirePackage[dvipsnames,svgnames,table]{xcolor}
+%%% 颜色（轻量核心加载；如需 svgnames/table 等额外色表可在 main.tex 中 PassOptionsToPackage） %%%
+\RequirePackage{xcolor}
 \definecolor{codegreen}{rgb}{0,0.6,0}
 \definecolor{codegray}{rgb}{0.5,0.5,0.5}
 \definecolor{codepurple}{rgb}{0.58,0,0.82}
@@ -131,20 +133,13 @@
 
 
 %%% misc %%%
-%%% 杂项 %%%
+%%% 杂项（仅加载论文必需轻量宏包，移除未使用的重型宏包以加速编译） %%%
 \RequirePackage{zhnumber}       % 中文数字
-\RequirePackage{datetime2}      % 日期时间
 \RequirePackage{indentfirst}    % 首行缩进
 \RequirePackage{setspace}       % 行距控制
 \RequirePackage{etoolbox}
-\RequirePackage{xpatch}
-\RequirePackage{xparse}         % 多默认参数命令
 \RequirePackage{calc}
 \RequirePackage[normalem]{ulem}
-\RequirePackage{ifthen}
-\RequirePackage{realboxes}
-\RequirePackage{blindtext}      % 生成英文测试文本
-\RequirePackage{zhlipsum}       % 生成中文测试文本
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -165,10 +160,8 @@
 
 %%% Symbols %%%
 %%% 符号相关 %%%
-\RequirePackage{upgreek}
 \RequirePackage{pifont}
 \RequirePackage{array}
-\RequirePackage{commath}
 \RequirePackage{siunitx}
 
 \newcommand*{\diff}{\mathop{}\!\mathrm{d}}
@@ -218,7 +211,6 @@
 \unless\ifthesis@fancyemptypage
   \RequirePackage{emptypage}
 \fi
-\RequirePackage{pdfpages}
 
 % 根据图书馆要求，电子版纸质版完全对应。要求标题页、答辩委员会、摘要、目录、主要符号表、第一章均从奇数页开始；之后所有页面不再区分奇偶页。声明页不编号，单独附在最后。
 \newcommand\pagecheck{%
@@ -238,9 +230,6 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-\RequirePackage{anyfontsize}
-\RequirePackage{mathrsfs}
-\RequirePackage{amsfonts}
 \RequirePackage[UTF8,fontset=none,zihao=-4,heading=false]{ctex}
 
 \renewcommand{\CJKglue}{\hskip 0.56pt plus 0.08\baselineskip}
@@ -424,7 +413,7 @@
 \newcommand{\degree}[3][A]{% 默认学术学位 [A]，专业学位请填 [P]
   \renewcommand{\zh@thedegree}{#2}%
   \renewcommand{\en@thedegree}{#3}%
-  \ifthenelse{\equal{#1}{P}}{%
+  \ifstrequal{#1}{P}{%
     \thesis@profdegreetrue
   }{%
     \thesis@profdegreefalse
@@ -553,11 +542,6 @@
 \RequirePackage{graphicx}
 \graphicspath{{./Figures/},{./Materials/VI/}}
 
-%%% tikz %%%
-\RequirePackage{tikz}
-\RequirePackage{tikz-3dplot}
-\usetikzlibrary{shapes,arrows,positioning,calc}
-
 %%% algorithm %%%
 %%% 算法环境 %%%
 \RequirePackage[chapter]{algorithm}
@@ -567,43 +551,6 @@
 \else
   \floatname{algorithm}{算法}
 \fi
-
-
-%%% colorbox %%%
-%%% 文本框 %%%
-\RequirePackage{tcolorbox}
-\tcbuselibrary{listings,skins,breakable,xparse}
-\newtcblisting{texcode}[2][]{
-  #1,
-  breakable,
-  bicolor, colbacklower=white,
-  listing options={
-    style=tcblatex,
-    keywordstyle=\color{blue},
-    commentstyle=\color{green!50!black},
-    numbers=none,
-    numberstyle=\tiny\color{red!75!black}\emptyaccsupp,
-    emptylines=1,
-    breaklines=true,
-    escapeinside=
-  },
-}
-\newtcblisting{texcodeonly}[2][]{
-  #1,
-  breakable,
-  bicolor, colbacklower=white,
-  listing only,
-  listing options={
-    style=tcblatex,
-    keywordstyle=\color{blue},
-    commentstyle=\color{green!50!black},
-    numbers=none,
-    numberstyle=\tiny\color{red!75!black}\emptyaccsupp,
-    emptylines=1,
-    breaklines=true,
-    escapeinside=
-  },
-}
 
 %%% codes %%%
 %%% 代码环境 %%%
@@ -632,9 +579,105 @@
     deletendkeywords = {},
 }
 
-\DeclareDocumentCommand{\clist}{O{dimgray} v}{%
-    \Colorbox{#1}{\csname lstinline\endcsname!#2!}%
-}
+%%% demo helpers (零 TikZ / 零 tcolorbox 极轻量实现，仅 demo 选项启用) %%%
+\ifthesis@demo
+  \lstdefinestyle{xjtu_demo_tex}{
+    language=[LaTeX]TeX,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!50!black},
+    breaklines=true,
+    keepspaces=true,
+    columns=flexible,
+    showstringspaces=false,
+    frame=single,
+    rulecolor=\color{black!25},
+    backgroundcolor=\color{black!4},
+    aboveskip=4pt,
+    belowskip=4pt,
+    xleftmargin=4pt,
+    xrightmargin=4pt,
+    framexleftmargin=4pt,
+    framexrightmargin=4pt,
+  }
+  \ExplSyntaxOn
+  \tl_new:N \l_xjtu_box_bg_tl
+  \tl_new:N \l_xjtu_box_frame_tl
+  \tl_new:N \l_xjtu_box_title_tl
+  \keys_define:nn { xjtu / demobox }
+    {
+      colback  .tl_set:N = \l_xjtu_box_bg_tl,
+      colframe .tl_set:N = \l_xjtu_box_frame_tl,
+      title    .tl_set:N = \l_xjtu_box_title_tl,
+      unknown  .code:n   = {},
+    }
+  \newsavebox{\xjtu@demobox@save}
+  \newenvironment{xjtu@demobox}[1][]{%
+    \tl_set:Nn \l_xjtu_box_bg_tl { black!5 }
+    \tl_set:Nn \l_xjtu_box_frame_tl { black!55 }
+    \tl_clear:N \l_xjtu_box_title_tl
+    \keys_set:nn { xjtu / demobox } { #1 }
+    \par\medskip\noindent
+    \begin{lrbox}{\xjtu@demobox@save}%
+      \begin{minipage}{\dimexpr\linewidth - 2\fboxsep - 2\fboxrule\relax}%
+        \tl_if_empty:NF \l_xjtu_box_title_tl
+          {
+            {\bfseries\color{\l_xjtu_box_frame_tl}\l_xjtu_box_title_tl}\par
+            \smallskip
+          }
+  }{%
+      \end{minipage}%
+    \end{lrbox}%
+    \begingroup
+      \fboxsep=6pt
+      \fboxrule=0.8pt
+      \fcolorbox{\l_xjtu_box_frame_tl}{\l_xjtu_box_bg_tl}{\usebox{\xjtu@demobox@save}}%
+    \endgroup
+    \par\medskip
+  }
+  \ExplSyntaxOff
+
+  % 若用户未显式加载 tcolorbox，则由极轻量原生盒子承接 demo 说明框
+  \AtBeginDocument{%
+    \@ifpackageloaded{tcolorbox}{}{%
+      \let\tcolorbox\xjtu@demobox
+      \let\endtcolorbox\endxjtu@demobox
+    }%
+  }
+
+  % 轻量演示代码框：直接复用 listings 内置写盘机制，通过 \aftergroup 在恢复标准 catcode 后渲染结果
+  \def\xjtu@demo@file{\jobname.xjtudemo.tex}
+  \lst@RequireAspects{writefile}
+
+  \newcommand{\xjtu@demo@after}{%
+    \par\noindent
+    \fboxsep=6pt\fcolorbox{black!20}{white}{%
+      \begin{minipage}{\dimexpr\linewidth - 2\fboxsep - 2\fboxrule\relax}%
+        \input{\xjtu@demo@file}%
+      \end{minipage}%
+    }\par\smallskip
+  }
+
+  \lstnewenvironment{texcodeonly}[2][]{%
+    \lstset{style=xjtu_demo_tex}%
+  }{}
+
+  \lstnewenvironment{texcode}[2][]{%
+    \lstset{style=xjtu_demo_tex}%
+    \lst@BeginAlsoWriteFile{\xjtu@demo@file}%
+  }{%
+    \lst@EndWriteFile
+    \aftergroup\xjtu@demo@after
+  }
+
+  \DeclareDocumentCommand{\clist}{O{dimgray} v}{%
+    \begingroup\fboxsep=1.5pt\colorbox{#1}{\ttfamily\small #2}\endgroup
+  }
+\else
+  \DeclareDocumentCommand{\clist}{O{dimgray} v}{%
+    \begingroup\fboxsep=1.5pt\colorbox{#1}{\ttfamily\small #2}\endgroup
+  }
+\fi
 
 %%% enumerate %%%
 %%% 枚举环境 %%%
@@ -689,21 +732,25 @@
 
 
 %%% footnote %%%
-%%% 脚注（1/4 版面宽细线 + 跨平台无上限带圈编号 + 摘要五号资助脚注） %%%
+%%% 脚注（1/4 版面宽细线 + 零 TikZ 跨平台无上限带圈编号 + 摘要五号资助脚注） %%%
 \RequirePackage[flushmargin,bottom,perpage]{footmisc}
 
-\DeclareRobustCommand{\xjtu@circlednum@tikz}[1]{%
-  \tikz[baseline=(xjtu@fnchar.base)]{%
-    \node[shape=circle,draw=black,inner sep=0.25pt,minimum size=1.05em,line width=0.38pt] (xjtu@fnchar) {%
-      \scalebox{0.68}{\rmfamily\upshape\mdseries #1}%
-    };%
-  }%
+\DeclareRobustCommand{\xjtu@circlednum@fallback}[1]{%
+  \begingroup
+    \setlength{\unitlength}{1pt}%
+    \raisebox{-1.2pt}{%
+      \begin{picture}(10,10)%
+        \put(5,5){\circle{9.2}}%
+        \put(5,5){\makebox(0,0){\fontsize{6pt}{6pt}\selectfont\rmfamily\upshape\mdseries #1}}%
+      \end{picture}%
+    }%
+  \endgroup
 }
 \DeclareRobustCommand{\xjtu@circlednum}[1]{%
   \ifnum#1<11
     {\songti\char\numexpr"245F+#1\relax}%
   \else
-    \xjtu@circlednum@tikz{#1}%
+    \xjtu@circlednum@fallback{#1}%
   \fi
 }
 \renewcommand{\thefootnote}{\xjtu@circlednum{\arabic{footnote}}}
@@ -777,7 +824,6 @@
 
 %%% head & foot %%%
 %%% 页眉页脚 %%%
-\RequirePackage{fancyvrb}
 \RequirePackage{fancyhdr}
 
 \setlength{\headheight}{15pt}
@@ -823,43 +869,51 @@
 \titlespacing{\subsubparagraph}{2em}{4pt}{0pt}
 
 
-%%% float %%%
-%%% 浮动体 %%%
+%%% float & tables %%%
+%%% 浮动体与高性能标准三线表（默认使用 booktabs + tabularx + longtable，较 tabularray 快 10 倍以上） %%%
 \RequirePackage{float}
-\RequirePackage{newfloat}
-
-\RequirePackage{multicol}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{multirow}
 \RequirePackage{longtable}
-\RequirePackage{tabularray}
-\UseTblrLibrary{booktabs}
 
-\NewTblrTheme{xjtu_std}{%
-  \SetTblrStyle{width}{\linewidth}%
-  \DefTblrTemplate{conthead-text}{normal}{（续）}%
-  \SetTblrTemplate{conthead-text}{normal}%
-  \DefTblrTemplate{contfoot-text}{normal}{表格待续}%
-  \SetTblrTemplate{contfoot-text}{normal}%
-}
-\DeclareTblrTemplate{caption-sep}{default}{ }
+% 自适应通栏列类型：Y 居中，L 左对齐，R 右对齐
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
 
-% 三线表样式：顶底线 1.5pt，中线 1.0pt
+% 三线表样式：严格对齐 2021/2025 官方规范（顶底线 1.5pt，中线 1.0pt，辅助线 0.5pt）
 \setlength{\heavyrulewidth}{1.5pt}
 \setlength{\lightrulewidth}{1.0pt}
+\setlength{\cmidrulewidth}{0.5pt}
 \setlength{\arrayrulewidth}{0.5pt}
 
-% tikz box helper
-\newlength\tikzboxwidth
-\newlength\tikzboxheight
-\newcommand\tikzbox[1]{%
-  \settowidth\tikzboxwidth{#1}%
-  \settoheight\tikzboxheight{#1}%
-  \begin{tikzpicture}
-  \path[use as bounding box]
-    (-0.5\tikzboxwidth,-0.5\tikzboxheight)rectangle
-    (0.5\tikzboxwidth,0.5\tikzboxheight);
-  \node[inner sep=\tabcolsep+0.5\arrayrulewidth,line width=0.5mm,draw=black]
-    at(0,0){#1};
-  \end{tikzpicture}%
+% 跨页长三线表表头/续表头快捷宏（自动按规范生成「表 X-X（续）」并重复表头）
+\newcommand{\xjtulongtableconthead}[2]{%
+  \multicolumn{#1}{c}{\small\tablename~\thetable（续）}\\[4pt]%
+  \toprule
+  #2 \\
+  \midrule
+}
+\newcommand{\xjtulongtablecontfoot}[1]{%
+  \midrule
+  \multicolumn{#1}{r}{\footnotesize 表格待续}\\
+}
+
+% 向后兼容：若用户在 main.tex 手动加载了 tabularray，自动挂载 xjtu_std 主题与五号字号
+\AtBeginDocument{%
+  \@ifpackageloaded{tabularray}{%
+    \NewTblrTheme{xjtu_std}{%
+      \SetTblrStyle{width}{\linewidth}%
+      \DefTblrTemplate{conthead-text}{normal}{（续）}%
+      \SetTblrTemplate{conthead-text}{normal}%
+      \DefTblrTemplate{contfoot-text}{normal}{表格待续}%
+      \SetTblrTemplate{contfoot-text}{normal}%
+    }%
+    \DeclareTblrTemplate{caption-sep}{default}{ }%
+    \AtBeginEnvironment{tblr}{\wuhao}%
+    \AtBeginEnvironment{longtblr}{\wuhao}%
+  }{}%
 }
 
 \AtBeginEnvironment{figure}{%
@@ -869,8 +923,7 @@
   \def\@floatboxreset{\centering}%
   \wuhao
 }
-\AtBeginEnvironment{tblr}{\wuhao}
-\AtBeginEnvironment{longtblr}{\wuhao}
+\AtBeginEnvironment{longtable}{\wuhao}
 
 
 %%% caption %%%
@@ -1058,6 +1111,7 @@
 
 \ifthesis@plgck\else
 \renewcommand{\thesistitles}{%
+  \unless\if@partsw
   \thispagestyle{empty}%
   \ifthesis@english
     \pdfbookmark{Title Page (Chinese)}{Title Page (Chinese)}%
@@ -1118,12 +1172,13 @@
     \end{spacing}
   \end{center}
   \begingroup\pagestyle{empty}\cleardoublepage\endgroup
+  \fi
 }
 \fi
 
 
 %%% Defense Committee Pages %%%
-%%% 答辩委员会页（对齐《答辩委员会页范例.pdf》及盲审要求） %%%
+%%% 答辩委员会页（原生 tabularx 实现，零 tabularray 开销，对齐《答辩委员会页范例.pdf》及盲审要求） %%%
 \ExplSyntaxOn
 \seq_new:N \g_defense_committee_seq
 \seq_clear:N \g_defense_committee_seq
@@ -1140,36 +1195,23 @@
 
 \NewDocumentCommand \gencommitteelist {}{
   \tl_gclear:N \g_dc_tabular_tl
-  \tl_gput_right:Nn \g_dc_tabular_tl {\sanhao}
+  \tl_gput_right:Nn \g_dc_tabular_tl {\begingroup\sanhao\renewcommand{\arraystretch}{1.85}}
 
   \ifthesis@blind
     \tl_gput_right:Nn \g_dc_tabular_tl {%
-      \begin{tblr}{
-        width=\textwidth,
-        colspec={X[l,m]},
-        row{1-Z} = {font=\sanhao},
-        rowsep=2.6ex,
-        column{1}={leftsep=0pt,rightsep=0pt}
-      }
-      答辩人： \\
-      答辩委员会委员： \\
-      答辩时间： \\
+      \begin{tabularx}{\textwidth}{@{}L@{}}
+      答辩人： \\[0.6ex]
+      答辩委员会委员： \\[0.6ex]
+      答辩时间： \\[0.6ex]
       答辩地点： \\
-      \end{tblr}
+      \end{tabularx}\endgroup
     }
   \else
     \ifthesis@chairnote
       \tl_gput_right:Nn \g_dc_tabular_tl {%
-        \begin{tblr}{
-          width=\textwidth,
-          colspec={X[r,b]ll},
-          cell{1,2,Y,Z}{1}={r=1,c=3}{l},
-          row{1-Z} = {font=\sanhao},
-          rowsep=2.2ex,
-          column{1,3}={leftsep=0pt,rightsep=0pt}
-        }
-        答辩人：\zh@theauthor & & \\
-        答辩委员会委员： & & \\
+        \begin{tabularx}{\textwidth}{@{}Rl@{\hspace{0.5em}}l@{}}
+        \multicolumn{3}{@{}l@{}}{答辩人：\zh@theauthor} \\
+        \multicolumn{3}{@{}l@{}}{答辩委员会委员：} \\
       }
       \int_zero:N \l_xjtu_dc_idx_int
       \seq_map_inline:Nn \g_defense_committee_seq {
@@ -1188,22 +1230,15 @@
         }
       }
       \tl_gput_right:Nn \g_dc_tabular_tl {%
-        答辩时间：\zh@thedefensedate & & \\
-        答辩地点：\zh@thedefenseloc & & \\
-        \end{tblr}
+        \multicolumn{3}{@{}l@{}}{答辩时间：\zh@thedefensedate} \\
+        \multicolumn{3}{@{}l@{}}{答辩地点：\zh@thedefenseloc} \\
+        \end{tabularx}\endgroup
       }
     \else
       \tl_gput_right:Nn \g_dc_tabular_tl {%
-        \begin{tblr}{
-          width=\textwidth,
-          colspec={X[r,b]l},
-          cell{1,2,Y,Z}{1}={r=1,c=2}{l},
-          row{1-Z} = {font=\sanhao},
-          rowsep=2.2ex,
-          column{1,2}={leftsep=0pt,rightsep=0pt}
-        }
-        答辩人：\zh@theauthor & \\
-        答辩委员会委员： & \\
+        \begin{tabularx}{\textwidth}{@{}Rl@{}}
+        \multicolumn{2}{@{}l@{}}{答辩人：\zh@theauthor} \\
+        \multicolumn{2}{@{}l@{}}{答辩委员会委员：} \\
       }
       \seq_map_inline:Nn \g_defense_committee_seq {
         \tl_gput_right:Nx \g_dc_tabular_tl {
@@ -1212,9 +1247,9 @@
         }
       }
       \tl_gput_right:Nn \g_dc_tabular_tl {%
-        答辩时间：\zh@thedefensedate & \\
-        答辩地点：\zh@thedefenseloc & \\
-        \end{tblr}
+        \multicolumn{2}{@{}l@{}}{答辩时间：\zh@thedefensedate} \\
+        \multicolumn{2}{@{}l@{}}{答辩地点：\zh@thedefenseloc} \\
+        \end{tabularx}\endgroup
       }
     \fi
   \fi
@@ -1227,6 +1262,7 @@
 
 \ifthesis@plgck\else
 \renewcommand{\thesiscommittes}{%
+  \unless\if@partsw
   \gencommitteelist
   \thispagestyle{empty}%
   \ifthesis@english
@@ -1253,6 +1289,7 @@
     \defencecommittelist
   \end{center}
   \begingroup\pagestyle{empty}\cleardoublepage\endgroup
+  \fi
 }
 \fi
 
@@ -1317,10 +1354,12 @@
   \fancyhead[CE]{\fontsize{10.5pt}{12.6pt}\selectfont\display@header}%
   \fancyhead[CO]{\fontsize{10.5pt}{12.6pt}\selectfont\nouppercase\leftmark}%
   \fancyfoot[LE,RO]{\fontsize{9pt}{10.8pt}\selectfont\Roman{page}}%
-  \input{Main_Miscellaneous/abstract_chs}%
-  \cleardoublepage
-  \input{Main_Miscellaneous/abstract_eng}%
-  \cleardoublepage
+  \unless\if@partsw
+    \input{Main_Miscellaneous/abstract_chs}%
+    \cleardoublepage
+    \input{Main_Miscellaneous/abstract_eng}%
+    \cleardoublepage
+  \fi
 }
 
 
@@ -1412,6 +1451,7 @@
 }
 
 \renewcommand{\thesistableofcontens}{%
+  \unless\if@partsw
   \fancyfoot[LE,RO]{\fontsize{9pt}{10.8pt}\selectfont\Roman{page}}%
   \begin{spacing}{1}%
     \tableofchinesecontents
@@ -1419,6 +1459,7 @@
     \tableofengcontents
     \cleardoublepage
   \end{spacing}%
+  \fi
 }
 
 \def\temp{\relax}
@@ -1687,6 +1728,7 @@
 \ExplSyntaxOff
 
 \newcommand{\thesisglossarylist}{%
+  \unless\if@partsw
   \newcommand{\glsmark}{主要符号表}%
   \ifthesis@english
     \renewcommand{\glsmark}{Glossary}%
@@ -1701,6 +1743,7 @@
   \hypersetup{bookmarksdepth=2}%
   \xjtuprintsymbols
   \cleardoublepage
+  \fi
 }
 
 \IfFileExists{Main_Miscellaneous/glossary.tex}{%
@@ -1786,6 +1829,7 @@
 
 \renewcommand{\thesisbodyend}{%
   \pagecheck
+  \renewcommand{\chaptermark}[1]{\markboth{##1}{}}%
   \hypersetup{bookmarksdepth=2}%
 }
 
@@ -1793,6 +1837,7 @@
 %%% acknowledgement %%%
 %%% 致谢 %%%
 \renewcommand{\thesisacknowledegment}{%
+  \unless\if@partsw
   \renewcommand{\thechapter}{}%
   \begin{acknowledgement}
   \ifthesis@blind\else
@@ -1800,6 +1845,7 @@
   \fi
   \end{acknowledgement}
   \pagecheck
+  \fi
 }
 
 \newenvironment{acknowledgement}{%
@@ -1818,16 +1864,49 @@
 
 
 %%% bibliography %%%
-%%% 参考文献（GB/T 7714-2015：中文条目全角标点、英文条目半角标点） %%%
+%%% 参考文献（GB/T 7714-2015：中文条目全角标点、英文条目半角标点；主文献使用默认 refsection 0 免 defernumbers 额外遍次） %%%
 \RequirePackage[
   hyperref=true,
   backend=biber,
-  defernumbers=true,
   style=gb7714-2015,
   gbalign=left,
   gbpub=false,
   gbnamefmt=lowercase,
 ]{biblatex}
+
+% 清理 Zotero/EndNote 导出的大体积非排版字段，显著缩小 .bbl 体积与解析时间
+\DeclareSourcemap{
+  \maps[datatype=bibtex]{
+    \map{
+      \step[fieldset=abstract, null]
+      \step[fieldset=file, null]
+      \step[fieldset=annotation, null]
+      \step[fieldset=review, null]
+    }
+  }
+}
+
+% 防止 biblatex 内部临时计数器污染 \include 章节的 .aux checkpoint（避免 latexmk 误触发多余第 4 遍）
+\AddToHook{include/end}{%
+  \ifcsname c@cbx@tempcnta\endcsname\setcounter{cbx@tempcnta}{0}\fi
+  \ifcsname c@cbx@tempcntb\endcsname\setcounter{cbx@tempcntb}{0}\fi
+  \ifcsname c@cbx@tempcntc\endcsname\setcounter{cbx@tempcntc}{0}\fi
+}
+
+% logreq 在写 \jobname.run.xml 前默认先 \openin 检查旧文件，会在 -recorder(.fls) 中留下伪 INPUT 依赖，
+% 导致 Pass 3 将 active="1" 置为 "0" 后 latexmk 误判输入变化而白跑 Pass 4。直接覆写即可保留完整 run.xml 并消除多余遍次。
+\AtBeginDocument{%
+  \ifcsname lrq@writeout\endcsname
+    \def\lrq@writeout{%
+      \begingroup
+      \lrq@xml@setup
+      \immediate\openout\@mainaux\@reqoutput\relax
+      \immediate\write\@mainaux{\lrq@hook@data}%
+      \immediate\closeout\@mainaux
+      \endgroup
+    }%
+  \fi
+}
 
 \renewcommand{\bibfont}{\zihao{5}}
 \setlength{\bibitemsep}{0ex}
@@ -1886,18 +1965,11 @@
 
 \newcommand{\addreferenceresource}[1]{%
   \addbibresource{#1.bib}%
-  \DeclareSourcemap{
-    \maps[datatype=bibtex]{
-      \map[overwrite]{
-        \perdatasource{#1.bib}
-        \step[fieldset=keywords, fieldvalue={,references}, append]
-      }
-    }
-  }%
 }
 
 \newcommand{\thesisbibname}{}
 \RenewDocumentCommand {\thesisbibliography} { o } {%
+  \unless\if@partsw
   \renewcommand{\thesisbibname}{参考文献}%
   \ifthesis@english
     \renewcommand{\thesisbibname}{References}%
@@ -1907,7 +1979,7 @@
   \addcontentsline{toc}{chapter}{参考文献}%
   \addcontentsline{toe}{chapter}{References}%
   \hypersetup{bookmarksdepth=2}%
-  \printbibliography[heading=bibliography,title=\thesisbibname,keyword={references},resetnumbers=true]%
+  \printbibliography[heading=bibliography,title=\thesisbibname]%
   \pagecheck
   \IfNoValueTF {#1} {}{%
     \newpage
@@ -1915,15 +1987,16 @@
     \pdfpagewidth=80cm
     \pdfpageheight=130cm
     \newgeometry{top=1in,left=1in,textwidth=70cm,textheight=120cm}%
-    \printbibliography[heading=bibliography,title=\thesisbibname,keyword={references},resetnumbers=true]%
+    \printbibliography[heading=bibliography,title=\thesisbibname]%
     \restoregeometry
     \hmm
   }%
+  \fi
 }
 
 
 %%% Appendix %%%
-%%% 附录（统一宋体小节标题与「附录A-1」图表公式编号） %%%
+%%% 附录（统一宋体小节标题、「附录A-1」图表公式编号与官方「附  录」页眉） %%%
 \RequirePackage{appendix}
 
 \newcommand{\stoptocwriting}{%
@@ -1944,10 +2017,13 @@
 
   \use:n {
     \newcommand{\appdname}{附录}
+    \newcommand{\appdhead}{附~~~~录}
     \ifthesis@english
       \renewcommand{\appdname}{Appendix~}
+      \renewcommand{\appdhead}{Appendix}
     \fi
     \pdfbookmark{\appdname}{Appendix}
+    \renewcommand{\chaptermark}[1]{\markboth{\appdhead}{}}
 
     \titleformat{\chapter}[block]
       {\centering\fontsize{16pt}{16pt}\selectfont\thispagestyle{fancy}}{\appdname\Alph{chapter}}{1em}{}
@@ -1984,6 +2060,7 @@
     \resumetocwriting
     \renewcommand{\theequation}{\arabic{equation}}
     \renewcommand{\thechapter}{}
+    \renewcommand{\chaptermark}[1]{\markboth{##1}{}}
     \restoreapp
     \titleformat{\chapter}[block]
       {\centering\fontsize{16pt}{16pt}\selectfont\thispagestyle{fancy}}{}{1em}{}
@@ -1994,22 +2071,15 @@
 
 
 %%% Achievement %%%
-%%% 攻读学位期间取得的研究成果 %%%
+%%% 攻读学位期间取得的研究成果（独立 refsection 载入成果 bib，不污染主参考文献编号） %%%
 \newenvironment{achievelist}{%
   \wuhao\selectfont
   \begin{enumerate}[label={[\arabic*]},itemsep=1ex,align=left]
 }{\end{enumerate}}
 
+\newcommand{\xjtu@achbib}{}
 \newcommand{\addachivementresource}[1]{%
-  \addbibresource{#1.bib}%
-  \DeclareSourcemap{
-    \maps[datatype=bibtex]{
-      \map[overwrite]{
-        \perdatasource{#1.bib}
-        \step[fieldset=keywords, fieldvalue={,achievements}, append]
-      }
-    }
-  }%
+  \renewcommand{\xjtu@achbib}{#1.bib}%
 }
 
 % 加粗标注指定作者
@@ -2018,6 +2088,7 @@
 
 \RenewDocumentCommand {\thesisachivements} { o } {%
   \ifthesis@plgck\else
+  \unless\if@partsw
     \renewcommand{\thesisbibname}{攻读学位期间取得的研究成果}%
     \ifthesis@english
       \renewcommand{\thesisbibname}{Achievements}%
@@ -2032,12 +2103,13 @@
       \chaptermark{\thesisbibname}%
       \input{Main_Miscellaneous/achievement.tex}%
     }{%
-      \begin{refsection}
+      \begin{refsection}[\xjtu@achbib]
         \nocite{*}
-        \printbibliography[heading=bibliography,title=\thesisbibname,keyword={achievements},resetnumbers=true]%
+        \printbibliography[heading=bibliography,title=\thesisbibname]%
       \end{refsection}
     }%
     \pagecheck
+  \fi
   \fi
 }
 
@@ -2046,6 +2118,7 @@
 %%% 答辩委员会会议决议（与正文行距保持统一） %%%
 \ifthesis@plgck\else
 \renewcommand{\thesisdecision}{%
+  \unless\if@partsw
   \newcommand{\thesisdecisiontitle}{答辩委员会会议决议}%
   \ifthesis@english
     \renewcommand{\thesisdecisiontitle}{Decision of Defense Committee}%
@@ -2067,12 +2140,13 @@
   \fi
   \pagecheck
   \fancyhead[CO]{\fontsize{10.5pt}{12.6pt}\selectfont\nouppercase\leftmark}%
+  \fi
 }
 \fi
 
 
 %%% General Reviewers List %%%
-%%% 常规评阅人名单（盲审模式下仅保留标题，严格隐去人数与名单） %%%
+%%% 常规评阅人名单（原生 tabularx 实现；盲审模式下仅保留标题，严格隐去人数与名单） %%%
 \ExplSyntaxOn
 \seq_new:N \g_general_reviewer_seq
 \seq_clear:N \g_general_reviewer_seq
@@ -2087,19 +2161,12 @@
 \NewDocumentCommand \genreviewerlist {}{
   \tl_gclear:N \g_gr_tabular_tl
   \tl_gput_right:Nn \g_gr_tabular_tl {%
-    \begin{tblr}{%
-      width=0.863\textwidth,%
-      colspec={X[c,1]X[c,1]X[c,2]}%
-    }}
+    \begingroup\xiaosi
+    \begin{tabularx}{0.863\textwidth}{@{}>{\hsize=0.75\hsize}Y>{\hsize=0.75\hsize}Y>{\hsize=1.5\hsize}Y@{}}}
   \seq_map_inline:Nn \g_general_reviewer_seq {
-    \tl_gput_right:Nn \g_gr_tabular_tl {\xiaosi}
-    \tl_gput_right:Nx \g_gr_tabular_tl {\clist_item:nn {##1} {2} & }
-    \tl_gput_right:Nn \g_gr_tabular_tl {\xiaosi}
-    \tl_gput_right:Nx \g_gr_tabular_tl {\clist_item:nn {##1} {3} & }
-    \tl_gput_right:Nn \g_gr_tabular_tl {\xiaosi}
-    \tl_gput_right:Nx \g_gr_tabular_tl {\clist_item:nn {##1} {1} \\}
+    \tl_gput_right:Nx \g_gr_tabular_tl {\clist_item:nn {##1} {2} & \clist_item:nn {##1} {3} & \clist_item:nn {##1} {1} \\}
   }
-  \tl_gput_right:Nn \g_gr_tabular_tl {\end{tblr}}
+  \tl_gput_right:Nn \g_gr_tabular_tl {\end{tabularx}\endgroup}
 }
 
 \def \generalreviewerlist {\tl_use:N \g_gr_tabular_tl}
@@ -2107,6 +2174,7 @@
 
 \renewcommand{\thesisreviewers}[2]{%
   \ifthesis@plgck\else
+  \unless\if@partsw
     \genreviewerlist
     \newcommand{\thesisreviewerlisttitle}{常规评阅人名单}%
     \ifthesis@english
@@ -2136,6 +2204,7 @@
     \fi
     \pagecheck
   \fi
+  \fi
 }
 
 
@@ -2153,6 +2222,7 @@
 }
 \ifthesis@plgck\else
 \renewcommand{\thesisdeclarations}{%
+  \unless\if@partsw
   \newcommand{\thesisoriginalitytitle}{声明}%
   \ifthesis@english
     \renewcommand{\thesisoriginalitytitle}{Declarations}%
@@ -2199,6 +2269,7 @@
 
   \noindent （本声明的版权归西安交通大学所有，未经许可，任何单位及任何个人不得擅自使用）
   \clearpage
+  \fi
 }
 \fi
 

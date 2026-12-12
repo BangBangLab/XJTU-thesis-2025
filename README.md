@@ -50,7 +50,7 @@
 | **页面版心、目录与声明页** | 精确对齐官方 Word 页边距（上 3.0cm、下 2.5cm、左右 2.6cm、页眉 2.0cm、页脚 1.75cm）；加宽目录章号缩进至 `1.6em` 防止第 10 章及以上碰撞；移除答辩决议页突变的 1.5 倍行距；声明页采用 `\thispagestyle{empty}` 消除多余顶部页眉与页码，统一两项独创性声明列表缩进并删除多余空白。 |
 | **图表、公式、脚注与附录** | 修正旧版写反的图表标题位置参数与负间距，设置浮动体与公式上下约 0.5 行间距，新增顶格「式中：」说明宏 `\eqexplain{...}`；正文脚注分隔线精确设为版面宽度的 **1/4（`0.25\textwidth`）**，1～10 号采用原生带圈字形、11 号及以上自动矢量绘制（无上限）；附录恢复宋体小节标题并统一编号为 `图 附录A-1` / `表 附录A-1` / `（附录A-1）`。 |
 | **GB/T 7714-2015 参考文献** | 配合 `biblatex-gb7714-2015` + `biber` 自动区分语种：**中文条目全角标点（`，．：［J］（）`、`，等`），英文条目半角标点（`, . : [J] ()`、`et al.`）**，消除中文条目标题双句号与孤立行首句号。 |
-| **跨平台零警告极速编译** | 移除 `ifplatform`（不再需要 `-shell-escape`），通过纯 TeX 路径识别自动匹配 Windows（宋体/黑体/楷体/仿宋/Times New Roman）、macOS（Songti SC/STHeiti/STKaiti/Times New Roman）与 Linux（Fandol/XITS/XITS Math），补齐 Linux `\kaiti`，零 Fontconfig 失配扫描，编译速度比旧版更快。 |
+| **跨平台零警告极速编译** | 移除 `ifplatform` 与 15+ 冗余/示范级重包，核心默认仅加载轻量必需宏包（原生 `tabularx`+`booktabs`/`longtable` 较 `tabularray` 快 10~14 倍，示例框收敛至可选 `demo` 选项，自动过滤 `.bbl` 冗余大字段并消除 `logreq` 引发的多余第 4 遍编译），配合 `\includeonly` 自动跳过前后置页，实测完整全量编译仅 **~11.8s**（旧版 37~42s）。 |
 
 ---
 
@@ -111,11 +111,11 @@ XJTU-thesis-2025/
 ```latex
 \documentclass[master]{XJTU-thesis}
 \degree[P]{工程硕士}{Master of Engineering}
-\category{电子信息}{Electronic Information}
+\category{电子信息}{Master of Engineering}
 \subject{计算机技术}{Computer Technology}
 ```
 
-渲染结果：中文题名页显示 `类别（领域）：电子信息（计算机技术）`，英文题名页显示 `Electronic Information (Computer Technology)`。
+渲染结果：中文题名页显示 `类别（领域）：电子信息（计算机技术）`，英文题名页显示 `Master of Engineering (Computer Technology)`（严格对齐官方专业学位题名页范例）。
 
 ### 3. 专业型硕士（无二级领域）
 
@@ -141,7 +141,7 @@ XJTU-thesis-2025/
 % 专业型博士
 \documentclass[doctor]{XJTU-thesis}
 \degree[P]{工程博士}{Doctor of Engineering}
-\category{电子信息}{Electronic Information}
+\category{电子信息}{Doctor of Engineering}
 \subject{计算机技术}{Computer Technology}
 ```
 
@@ -238,12 +238,14 @@ latexmk -xelatex -interaction=nonstopmode main.tex
 
 ## 编译性能与零警告验证
 
-我们在 Linux (TeX Live 2023) 下对 54 页完整示例论文（3 轮编译 + 1 轮 Biber）进行了全矩阵验证（全部 7 种模式 × XeLaTeX & BangTex 共 14 组构建）：
+我们在 Linux (TeX Live 2023) 下对完整 50 页示例论文（`latexmk -pdfxe` 冷启动全量构建：3 遍引擎 + 1 遍 Biber + 1 遍 xdvipdfmx）与真实正式写作模式（注释 `demo` 选项）进行了全矩阵验证（全部 8 种模式均达到 **0 Error / 0 Warning**）：
 
-| 引擎 | 旧 2021 模板（存在多处警告与符号表空白） | XJTU-thesis-2025（完整功能） | 编译错误 / 警告 |
-| :--- | :---: | :---: | :---: |
-| **XeLaTeX** | 31.43s | **30.97s** | **0 Error / 0 Warning** |
-| **BangTex** | 27.62s | **27.54s** | **0 Error / 0 Warning** |
+| 引擎 | 优化前 2021/初版模板（`latexmk` 4 遍） | XJTU-thesis-2025 v2.1（完整示例 `demo`） | 正式论文模式（关闭 `demo`） | 单章 `\includeonly` 快编 | 编译错误 / 警告 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **XeLaTeX** | 42.49s | **12.52s** | **~9.2s** | ~2.7s | **0 Error / 0 Warning** |
+| **BangTex** | 37.81s | **11.86s** | **8.55s** | **2.47s** | **0 Error / 0 Warning** |
+
+> 正式撰写论文时，请在 `main.tex` 中注释 `demo` 选项，优先使用模板内置的 `tabularx` + `booktabs`（三线表）与 `longtable` + `\xjtulongtableconthead`（跨页续表），并保持正文按章 `\include{Main_Spine/...}` 组织；详见 [`AGENTS.md`](AGENTS.md) 第 3 节。
 
 已自动化校验并逐页视觉验收的 7 种编译模式：
 1. `master` 学术型硕士

@@ -14,6 +14,7 @@
 \documentclass[
     master,     % 必选项：{master, doctor} 此处不区分学术/专业学位，在下方 \degree 与 \category 处区分
                 % Mandatory: {master, doctor}
+    demo,       % 示例模式：仅用于渲染初始示例章节中的提示框与代码演示；正式写作删除示例后建议注释此行以获最快编译速度
     % english,  % 可选项：英文正文请选择此项（中英文题名页、摘要、目录等按校方规范保持不变）
                 % Optional: For English main body
     % blind,    % 可选项：双盲评审模式。自动隐去题名页作者/导师、答辩委员会页人名/时间/地点
@@ -38,9 +39,9 @@
 \degree[A]{硕士}{Master of Engineering}
 \subject{计算机科学与技术}{Computer Science and Technology}
 
-% 2. 专业型硕士示例（含二级领域，查阅 doc/02-professional-categories-2025.md）：
+% 2. 专业型硕士示例（含二级领域，查阅 doc/02-professional-categories-2025.md 与 doc/03-english-standard-translations.md）：
 % \degree[P]{工程硕士}{Master of Engineering}
-% \category{电子信息}{Electronic Information}
+% \category{电子信息}{Master of Engineering}
 % \subject{计算机技术}{Computer Technology}
 
 % 3. 专业型硕士示例（无二级领域，如金融、法律、会计、工商管理、翻译等，\subject 留空即不显示括号）：
@@ -54,7 +55,7 @@
 
 % 5. 专业型博士示例（document class 请改为 doctor）：
 % \degree[P]{工程博士}{Doctor of Engineering}
-% \category{电子信息}{Electronic Information}
+% \category{电子信息}{Doctor of Engineering}
 % \subject{计算机技术}{Computer Technology}
 
 % 可选：英文摘要底部的论文类型标签默认对齐 2021/2025 官方 Word 模板原文 `TYPE OF DISSERTATION:`。
@@ -105,10 +106,12 @@
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% 如需使用其他宏包，请在此处加载
-%% Add extra packages here if needed
+%% 如需使用其他宏包，请在此处按需加载（保持导言区精简可显著提升编译速度）
+%% Add extra packages on demand here (keep preamble slim for fast compilation)
 
-% \usepackage{}
+% \usepackage{tikz}
+% \usepackage{tabularray}\UseTblrLibrary{booktabs}
+% \usepackage{pdfpages}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

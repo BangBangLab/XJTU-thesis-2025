@@ -2,21 +2,24 @@
 
 \xchapter{本模板已载入的 Packages}{Loaded Packages}
 
-\begin{table}[h]
-  \begin{tblr}{
-    colspec={*{6}{X[c,m]}},
-    vlines, hlines,
-    leftsep=2pt,rightsep=2pt,
-  }
-  expl3      & ifxetex    & xcolor       & tikz         & tikz-3dplot & zhnumber    \\
-  datetime2  & indentfirst & setspace    & etoolbox     & xpatch      & xparse      \\
-  calc       & ulem       & ifthen       & realboxes    & blindtext   & zhlipsum    \\
-  amsmath    & mathtools  & unicode-math & amsthm       & thmtools    & upgreek     \\
-  pifont     & array      & commath      & siunitx      & geometry    & ifoddpage   \\
-  emptypage  & pdfpages   & anyfontsize  & mathrsfs     & amsfonts    & ctex        \\
-  graphicx   & algorithm  & algpseudocode & tcolorbox   & listings    & enumitem    \\
-  footmisc   & fancyvrb   & fancyhdr     & titlesec     & float       & newfloat    \\
-  multicol   & tabularray & caption      & subcaption   & xurl        & hyperref    \\
-  bookmark   & tocloft    & biblatex     & appendix     & cleveref    &             \\
-  \end{tblr}
+为保证实际撰写学位论文时的编译速度，模板核心仅默认载入必需的轻量级宏包；如需使用 \clist[columbiablue]{tikz}、\clist[columbiablue]{tabularray}、\clist[columbiablue]{tcolorbox} 或 \clist[columbiablue]{pdfpages} 等重型宏包，可在 \clist{main.tex} 导言区按需加载。
+
+\begin{table}[H]
+  \centering
+  \caption{本模板核心默认载入的宏包清单}
+  \begin{tabularx}{\textwidth}{*{5}{Y}}
+    \toprule
+    基础与布局 & 数学与符号 & 字体与中文 & 图表与代码 & 引用与目录 \\
+    \midrule
+    expl3       & amsmath      & ctex         & graphicx      & xurl      \\
+    ifxetex     & mathtools    & zhnumber     & float         & hyperref  \\
+    xcolor      & unicode-math & indentfirst  & booktabs      & bookmark  \\
+    etoolbox    & amsthm       & setspace     & tabularx      & cleveref  \\
+    calc        & thmtools     & titlesec     & multirow      & tocloft   \\
+    ulem        & pifont       & fancyhdr     & longtable     & biblatex  \\
+    geometry    & array        & footmisc     & caption       & appendix  \\
+    ifoddpage   & siunitx      & enumitem     & subcaption    & algorithm \\
+    emptypage   &              &              & listings      & algpseudocode \\
+    \bottomrule
+  \end{tabularx}
 \end{table}

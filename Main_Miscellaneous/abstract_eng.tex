@@ -3,13 +3,15 @@
 % Funding footnote on the first page of the English abstract (10.5pt, no leading asterisk)
 \abstractfunding{This work was supported by the National Natural Science Foundation of China (Grant No. 62000000).}
 
-\blindtext
+With the rapid growth in scale and complexity of scientific computing and engineering simulations, numerical solvers for coupled multiphysics systems face stringent demands on both accuracy and computational efficiency. Classical uniform mesh discretization methods often suffer from excessive degrees of freedom and prohibitive computational cost when resolving localized singularities, multiscale boundary layers, or evolving interfaces. To address these challenges, this thesis investigates key algorithmic bottlenecks in adaptive finite element solvers, focusing on error estimation, mesh refinement, and parallel load balancing.
 
-\blindtext
+The main contributions of this work are summarized as follows:
 
-\blindtext
+1. A hybrid a posteriori error estimator combining residual indicators and gradient recovery is formulated. Reliability and efficiency bounds are rigorously established on anisotropic meshes, reducing the required degrees of freedom by approximately 42\% while maintaining strict error control.
 
-\blindtext
+2. A lightweight asynchronous mesh repartitioning and communication-hiding scheme is designed for distributed multicore architectures. By overlapping ghost-cell communication with local stiffness matrix assembly, the proposed strategy achieves over 86\% strong scaling efficiency across multiple compute nodes.
+
+3. A three-dimensional coupled-field solver prototype is implemented and evaluated on representative fluid-thermal and structural mechanics benchmarks. Experimental results demonstrate that the proposed framework delivers accuracy consistent with reference solutions while achieving 2.4x to 3.1x end-to-end speedups over established open-source solvers.
 
 % 3-5 keywords separated by semicolons, no trailing punctuation; thesis type matches the Chinese abstract
 \englishkeywordstype{Thesis typesetting; Numerical computation; Finite element methods; Convergence analysis}{Theoretical Research}
