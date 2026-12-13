@@ -1,8 +1,8 @@
 % !TeX root = ../main.tex
 
-\xchapter{绪论}{Introductions}
+\xchapter{绪论}{Introduction}
 
-\xsection{背景}{Backgrounds}
+\xsection{背景}{Background}
 
 本文档仅提供部分可能用到的示例，系统的学习 \LaTeX 用法请参考其他书目，如 \emph{lshort}，可通过在 shell(命令行/cmd) 中执行 \clist{texdoc lshort-zh} 获得中文版。
 
@@ -42,6 +42,7 @@
 
 \begin{table}[H]
   \centering
+  \caption{正文标题层级与排版命令}
   \begin{tabularx}{\textwidth}{YY}
     \toprule
       层级 & 命令 \\
@@ -196,7 +197,8 @@
 
 \begin{table}[H]
   \centering
-  \begin{tabularx}{\textwidth}{YYY|YYY}
+  \caption{数学环境及其中英文名称}
+  \begin{tabularx}{\textwidth}{YYYYYY}
   \toprule
     环境 & 英文名称 & 中文名称 & 环境 & 英文名称 & 中文名称 \\
   \midrule
@@ -217,32 +219,29 @@
   \end{theorem}
 
   \begin{proof}
-    通过\ldots
+    从直角顶点向斜边作高。由相似三角形可得，两直角边在斜边上的投影分别为 $a^2/c$ 和 $b^2/c$。
 
-    所以：
+    两段投影之和等于斜边长，因此
     \begin{equation*}
-        G(x, y) = G(y, x).  \qedhere
+        a^2/c+b^2/c=c,\qquad a^2+b^2=c^2.  \qedhere
     \end{equation*}
   \end{proof}
 \end{texcode}
 
 \begin{proposition}
-  所以：
-  \begin{equation*}
-      G(x, y) = G(y, x).
-  \end{equation*}
+  若直角三角形的两条直角边相等，则斜边长为直角边长的 $\sqrt{2}$ 倍。
 \end{proposition}
 
-\begin{conjecture}[勾股定理]
-    若 $a,b$ 为直角三角形的两条直角边，$c$ 为斜边，那么 $a^2 + b^2 + c^2.$
+\begin{conjecture}[哥德巴赫猜想]
+  每个大于 $2$ 的偶数都能写成两个素数之和。
 \end{conjecture}
 
-\begin{axiom}[勾股定理]
-    若 $a,b$ 为直角三角形的两条直角边，$c$ 为斜边，那么 $a^2 + b^2 + c^2.$ 若 $a,b$ 为直角三角形的两条直角边，$c$ 为斜边，那么 $a^2 + b^2 + c^2.$ 若 $a,b$ 为直角三角形的两条直角边，$c$ 为斜边，那么 $a^2 + b^2 + c^2.$
+\begin{axiom}[平行公理]
+  在欧氏平面内，过直线外一点有且只有一条直线与已知直线平行。
 \end{axiom}
 
-\begin{definition}[勾股定理]
-    若 $a,b$ 为直角三角形的两条直角边，$c$ 为斜边，那么 $a^2 + b^2 + c^2.$
+\begin{definition}[直角三角形]
+  有一个内角等于 $90^\circ$ 的三角形称为直角三角形。直角所对的边称为斜边。
 \end{definition}
 
 \xsection{其他环境}{Other Environments}

@@ -1,25 +1,17 @@
 % !TeX root = ../main.tex
+% 以下文字与摘要配套，仅演示结论的组织方式。请依据自己的结果重写。
+\xchapter{结论与展望}{Conclusions and Outlook}
 
-\xchapter{本模板已载入的 Packages}{Loaded Packages}
+\xsection{主要结论}{Main Findings}
 
-为保证实际撰写学位论文时的编译速度，模板核心仅默认载入必需的轻量级宏包；如需使用 \clist[columbiablue]{tikz}、\clist[columbiablue]{tabularray}、\clist[columbiablue]{tcolorbox} 或 \clist[columbiablue]{pdfpages} 等重型宏包，可在 \clist{main.tex} 导言区按需加载。
+本文研究了耦合物理场中局部误差与并行负载之间的关系。在给定相同目标量误差限的条件下，
+将残差大小与梯度变化结合起来，可以识别需要局部加密的单元，减少平滑区域内的冗余计算。
 
-\begin{table}[H]
-  \centering
-  \caption{本模板核心默认载入的宏包清单}
-  \begin{tabularx}{\textwidth}{*{5}{Y}}
-    \toprule
-    基础与布局 & 数学与符号 & 字体与中文 & 图表与代码 & 引用与目录 \\
-    \midrule
-    expl3       & amsmath      & ctex         & graphicx      & xurl      \\
-    ifxetex     & mathtools    & zhnumber     & float         & hyperref  \\
-    xcolor      & unicode-math & indentfirst  & booktabs      & bookmark  \\
-    etoolbox    & amsthm       & setspace     & tabularx      & cleveref  \\
-    calc        & thmtools     & titlesec     & multirow      & tocloft   \\
-    ulem        & pifont       & fancyhdr     & longtable     & biblatex  \\
-    geometry    & array        & footmisc     & caption       & appendix  \\
-    ifoddpage   & siunitx      & enumitem     & subcaption    & algorithm \\
-    emptypage   &              &              & listings      & algpseudocode \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+网格加密会改变不同计算节点的工作量。将分区边界上的数据交换与内部单元的矩阵组装重叠，
+可以缩短等待时间。算例表明，比较不同加密方案时，还应计入网格迁移和通信开销。
+
+\xsection{研究局限与展望}{Limitations and Future Work}
+
+已有算例集中于流体传热与结构力学问题，尚不能说明该方法在移动界面频繁变化时的表现。
+后续可在相同误差限下逐步提高界面移动速度，记录每次重分区的迁移量和求解时间，
+由此确定重新划分网格能够节省计算时间的条件。

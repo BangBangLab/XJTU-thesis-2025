@@ -10,7 +10,10 @@
 
 > **适用对象**：西安交通大学（XJTU）学术型硕士、专业型硕士、学术型博士、专业型博士研究生学位论文（含中/英文正文、双盲评审版、查重送检版，以及西交答辩 Beamer 幻灯片模板）。
 >
-> **维护说明**：原版 [obster-y/XJTU-thesis](https://github.com/obster-y/XJTU-thesis) 已停止跟进 2025 年学校最新修订。本仓库在遵循 **LPPL 1.3c** 开源协议并保留原作者著作权的基础上，对照**西安交通大学研究生院 2025 更新版硕士/博士学位论文模板、编排顺序、答辩委员会页范例、附件 1/附件 2 学科与专业学位类别（领域）目录及官方英文标准翻译**完成了全面升级，并在 **XeLaTeX** 与 **BangTex** 双引擎下通过全部 7 种模式的**零报错、零警告**验证。
+> **维护说明** 本项目基于 [obster-y/XJTU-thesis](https://github.com/obster-y/XJTU-thesis)，
+> 对照西安交通大学研究生院 2025 更新版模板和附件维护，遵循 LPPL 1.3c。
+> 排版要求以学校发布的文字说明为准。装订封面另行准备，PDF 从题名页开始。
+> 摘要中的数据、资助信息、研究成果和文献为排版示例，提交前请全部核实或替换。
 
 ---
 
@@ -29,7 +32,7 @@
   - [7. 常用写作宏速查](#7-常用写作宏速查)
 - [编译方式](#编译方式)
 - [跨平台与在线使用](#跨平台与在线使用)
-- [编译性能与零警告验证](#编译性能与零警告验证)
+- [编译性能与验证](#编译性能与验证)
 - [常见问题 FAQ](#常见问题-faq)
 - [开源协议与致谢](#开源协议与致谢)
 
@@ -37,20 +40,20 @@
 
 ## 核心特性与 2025 规范升级清单
 
-相比 2021 旧版模板，**XJTU-thesis-2025** 完成了以下 16 项规范对齐与工程修复：
+下表列出模板支持的主要功能和使用条件。
 
 | 类别 | 升级与修复内容 |
 | :--- | :--- |
-| **2025 学科与专业学位目录** | 新增 `\category{中文类别}{英文类别}`，将专业学位类别与 `\degree`、`\subject` 解耦，完整适配 2025 附件 1（44 博 / 49 硕学术学科）与附件 2（45 博 / 87 硕专业类别/领域）。无二级领域的专业学位（如金融、会计、法律、MBA、翻译等）留空 `\subject{}{}` 即自动省略括号；英文题名页统一使用半角括号 `(...)`。 |
+| **2025 学科与专业学位目录** | 新增 `\category{中文类别}{英文类别}`，将专业学位类别与 `\degree`、`\subject` 解耦，完整适配 2025 附件 1（44 博 / 49 硕学术学科）与附件 2（30 博 / 79 硕专业类别/领域）。无二级领域的专业学位（如金融、会计、法律、MBA、翻译等）留空 `\subject{}{}` 即自动省略括号；英文题名页统一使用半角括号 `(...)`。 |
 | **中英文题名页细节** | 修复 Linux 大小写敏感路径（`Materials/VI/xjtu.pdf`、`Codes/PSO.m`）；统一中文标签紧凑排版（`学位申请人：XXX`、`指导教师：XXX教授`、`2026年06月`）；修复英文日期双空格与无合作导师时的多余空白；补全 2025 合作导师第三类认定说明（交叉培养项目认定的合作导师）。 |
 | **答辩委员会页合规** | 严格对齐官方《答辩委员会页范例.pdf》：终稿默认取消旧版红色 `（注：主席）` 印字（保留可选类参数 `chairnote` 供草稿核对）；双盲评审模式（`blind`）自动隐去答辩人、委员名单、答辩时间与答辩地点，并在标题下方居中输出 `（盲审论文以下内容不填写）`。 |
 | **主要符号表零外部依赖** | 彻底移除对 `xindy` / `makeglossaries` 的依赖（解决 Linux、Overleaf 与沙箱下主要符号表空白问题），改用纯 LaTeX3 排序 + 轻量 `longtable` 渲染；正文严格**左缩进 1 字符（`1em`）**，按 **Ⅰ 拉丁大写 (A-Z) -> Ⅱ 拉丁小写 (a-z) -> Ⅲ 希腊大写 (Α-Ω) -> Ⅳ 希腊小写 (α-ω) -> Ⅴ 缩略词** 分段自动排序，并向下兼容 `\newglossaryentry` / `\newacronym`。 |
 | **中英文摘要规范** | 新增 `\abstractfunding{...}`（五号 10.5pt、无 `*` 号）与 `\abstractnontermnote{...}`（`*表示非汉语主题词`），严格区分基金资助声明与自拟主题词标注；英文摘要默认对齐 2021/2025 官方 Word 模板原文 `TYPE OF DISSERTATION:`，并提供 `\setengtypeofthesistitle{THESIS}` 供个别学院一键切换。 |
-| **盲审与查重严格脱敏** | `blind` 模式下，常规评阅人名单连同「本学位论文共接受 X 位专家评阅……名单如下：」引导句整块隐去，严格仅保留标题；`plgck` 查重模式下，中英文目录不再输出末尾的 `声明` / `Declarations`。 |
-| **页面版心、目录与声明页** | 精确对齐官方 Word 页边距（上 3.0cm、下 2.5cm、左右 2.6cm、页眉 2.0cm、页脚 1.75cm）；加宽目录章号缩进至 `1.6em` 防止第 10 章及以上碰撞；移除答辩决议页突变的 1.5 倍行距；声明页采用 `\thispagestyle{empty}` 消除多余顶部页眉与页码，统一两项独创性声明列表缩进并删除多余空白。 |
-| **图表、公式、脚注与附录** | 修正旧版写反的图表标题位置参数与负间距，设置浮动体与公式上下约 0.5 行间距，新增顶格「式中：」说明宏 `\eqexplain{...}`；正文脚注分隔线精确设为版面宽度的 **1/4（`0.25\textwidth`）**，1～10 号采用原生带圈字形、11 号及以上自动矢量绘制（无上限）；附录恢复宋体小节标题并统一编号为 `图 附录A-1` / `表 附录A-1` / `（附录A-1）`。 |
+| **盲审与查重** | `blind` 模式下，常规评阅人名单连同「本学位论文共接受 X 位专家评阅……名单如下：」引导句整块隐去，仅保留标题。盲审成果页仅列已发表期刊论文的篇名和刊名。`plgck` 查重模式下，中英文目录不再输出末尾的 `声明` / `Declarations`。 |
+| **页面版心、目录与声明页** | 模板默认页边距（上 3.0cm、下 2.5cm、左右 2.6cm、页眉 2.0cm、页脚 1.75cm）；加宽目录章号缩进至 `1.6em` 防止第 10 章及以上碰撞；移除答辩决议页突变的 1.5 倍行距；声明页采用 `\thispagestyle{empty}` 消除多余顶部页眉与页码，统一两项独创性声明列表缩进并删除多余空白。 |
+| **图表、公式、脚注与附录** | 修正旧版写反的图表标题位置参数与负间距，将文中浮动体、页顶和页底浮动体、长表及长短公式与正文的间距设为正文基线间距的 1/2，新增顶格「式中：」说明宏 `\eqexplain{...}`；正文脚注分隔线精确设为版面宽度的 **1/4（`0.25\textwidth`）**，1～10 号采用原生带圈字形、11 号及以上自动矢量绘制（无上限）；附录恢复宋体小节标题并统一编号为 `图 附录A-1` / `表 附录A-1` / `（附录A-1）`。 |
 | **GB/T 7714-2015 参考文献** | 配合 `biblatex-gb7714-2015` + `biber` 自动区分语种：**中文条目全角标点（`，．：［J］（）`、`，等`），英文条目半角标点（`, . : [J] ()`、`et al.`）**，消除中文条目标题双句号与孤立行首句号。 |
-| **跨平台零警告极速编译** | 移除 `ifplatform` 与 15+ 冗余/示范级重包，核心默认仅加载轻量必需宏包（原生 `tabularx`+`booktabs`/`longtable` 较 `tabularray` 快 10~14 倍，示例框收敛至可选 `example` 选项，自动过滤 `.bbl` 冗余大字段并消除 `logreq` 引发的多余第 4 遍编译），配合 `\includeonly` 自动跳过前后置页，冷启动全量编译降至 **10~12s**（旧版 37~42s），在 TexBang + BangTex 导言区缓存下交互快编仅 **0.72~1.96s**。 |
+| **编译效率** | 原生 `tabularx`、`booktabs` 和 `longtable` 支持三线表和续表。`example` 选项按需启用教学示例。正式写作可用 `\includeonly` 只编译选定章节，跳过前后置部分。 |
 
 ---
 
@@ -60,10 +63,10 @@
 
 - [`AGENTS.md`](AGENTS.md) 与 [`CLAUDE.md`](CLAUDE.md)（引用 `@AGENTS.md`）：当你使用 **TexBang**、**Claude Code**、**CodeX**、**Antigravity (Agy)**、**DSH**、**Cursor** 或其他 AI Coding Agent 辅助撰写、润色、核查学位论文时，Agent 会自动读取并遵守西安交通大学 2025 格式红线，避免破坏页面顺序、误改 `XJTU-thesis.cls` 或编造错误的学科英文译名。
 - `doc/` 规范文档目录（人类作者也可直接查阅检索）：
-  - [`doc/00-thesis-format-spec-2025.md`](doc/00-thesis-format-spec-2025.md)：2025 硕博学位论文完整格式与内容规范（13 部分编排顺序、字体字号、摘要、目录、符号表、7 级标题、图表公式、脚注、参考文献数量与格式、附录、成果、决议、评阅人、声明）。
+  - [`doc/00-thesis-format-spec-2025.md`](doc/00-thesis-format-spec-2025.md)：2025 硕博学位论文格式要求与模板默认值（装订封面及其后 13 部分的编排顺序、字体字号、摘要、目录、符号表、7 级标题、图表公式、脚注、参考文献数量与格式、附录、成果、决议、评阅人、声明）。
   - [`doc/01-academic-subjects-2025.md`](doc/01-academic-subjects-2025.md)：《附件 1：学位论文题名页学科名称目录》（学术型博士 44 项 + 学术型硕士 49 项，含代码与名称）。
-  - [`doc/02-professional-categories-2025.md`](doc/02-professional-categories-2025.md)：《附件 2：学位论文题名页类别（领域）名称目录》（专业型博士 45 项 + 专业型硕士 87 项，含无二级领域类别说明）。
-  - [`doc/03-english-standard-translations.md`](doc/03-english-standard-translations.md)：官方《学科（专业）英文标准翻译》与《专业学位（领域）英文标准翻译》完整对照速查表。
+  - [`doc/02-professional-categories-2025.md`](doc/02-professional-categories-2025.md)：《附件 2：学位论文题名页类别（领域）名称目录》（专业型博士 30 项 + 专业型硕士 79 项，含无二级领域类别说明）。
+  - [`doc/03-english-standard-translations.md`](doc/03-english-standard-translations.md)：官方《学科（专业）英文标准翻译》与《专业学位（领域）英文标准翻译》对照速查表，未覆盖的新领域另列建议译法。
   - [`doc/04-blind-and-plagiarism-checklist.md`](doc/04-blind-and-plagiarism-checklist.md)：双盲评审（`blind`）、查重送检（`plgck`）与终稿提交前逐项自查清单。
 
 ---
@@ -83,7 +86,7 @@ XJTU-thesis-2025/
 │   ├── 03-english-standard-translations.md
 │   └── 04-blind-and-plagiarism-checklist.md
 ├── Main_Miscellaneous/         # 中英文摘要、主要符号表、致谢、附录、成果、答辩决议
-├── Main_Spine/                 # 正文章节示例与使用说明（c1.tex ~ c6.tex）
+├── Main_Spine/                 # 正文章节示例与使用说明（c1.tex 至 c6.tex）
 ├── References/                 # 参考文献（reference.bib）与研究成果（achievement.bib）
 ├── Figures/                    # 论文插图目录
 ├── Codes/                      # 源码清单目录（PSO.m 示例）
@@ -96,7 +99,9 @@ XJTU-thesis-2025/
 
 ## 快速开始与配置示例
 
-打开 [`main.tex`](main.tex)，对照 `doc/` 中的官方目录修改基本信息即可。
+打开 [`main.tex`](main.tex)，对照 `doc/` 中的学科、类别与领域目录修改基本信息。
+中文标题超过 35 个直接输入的常用汉字时，模板会给出警告。含宏、特殊字符的标题请人工核对。
+示例正文最后一章为“结论与展望”。请依据本人研究重写各章和中英文摘要。
 
 ### 1. 学术型硕士（默认）
 
@@ -160,8 +165,21 @@ XJTU-thesis-2025/
 ```latex
 \documentclass[master,blind]{XJTU-thesis}    % 双盲评审版（自动脱敏人名/时间/地点/致谢/决议/评阅人）
 \documentclass[master,plgck]{XJTU-thesis}    % 查重送检版（仅输出摘要至附录，不含题名页/声明）
-\documentclass[master,english]{XJTU-thesis}  % 英文正文版
+\documentclass[master,english]{XJTU-thesis}  % 英文正文版，前后置部分的中英文编排保持不变
 ```
+
+**旧项目升级时请检查研究成果。** `blind` 可以和 `english` 同时使用。
+
+- 默认的 `\thesisachivements[auto]` 在盲审时筛选成果。请在
+  [`References/achievement.bib`](References/achievement.bib) 中给已发表的
+  `@article` 添加 `pubstate = {published},`，并填写 `title` 和 `journal`
+  或 `journaltitle`。未明确标记为已发表的论文、专著、会议论文等不会进入盲审成果页。
+  终稿继续输出完整成果。
+- 手写 `\thesisachivements` 时，终稿读取 `Main_Miscellaneous/achievement.tex`，
+  盲审只读取 [`Main_Miscellaneous/achievement_blind.tex`](Main_Miscellaneous/achievement_blind.tex)。
+  请单独替换该文件中的篇名和刊名。文件缺失时盲审成果页会留空并发出警告。
+- 英文模式在正文使用英文标题和页眉，附录及其他前后置部分按原有语种排版。
+  模板保留中英文两套目录，作者需要自行撰写英文正文。
 
 若所在学院要求硕士英文摘要底部的论文类型标签写作 `TYPE OF THESIS:` 而非官方 Word 模板原文 `TYPE OF DISSERTATION:`，在导言区取消一行注释即可：
 
@@ -175,9 +193,10 @@ XJTU-thesis-2025/
   ```latex
   \abstractfunding{本研究得到国家自然科学基金（编号：62000000）资助。}
   ```
-- **自拟非汉语主题词页脚说明**（仅在关键词右上角标注 `$^*$` 时使用）：
+- **自拟非汉语主题词页脚说明**（在中文摘要内、关键词命令前声明，说明会跟随关键词所在页）：
   ```latex
   \abstractnontermnote{*表示非汉语主题词}
+  \chinesekeywordstype{有限元方法；误差估计；自拟词$^*$}{理论研究}
   ```
 - **主要符号表条目**（`Main_Miscellaneous/glossary.tex`，自动按 `1->2->3->4->5` 组及字母/希腊字母顺序排序）：
   ```latex
@@ -227,7 +246,7 @@ latexmk -xelatex -interaction=nonstopmode main.tex
 ## 跨平台与在线使用
 
 - **TexBang**：在 [BangBangLab/TexBang](https://github.com/BangBangLab/TexBang) 中直接选用「研究生毕设模板 (XJTU 2025)」，开箱即享 XeLaTeX / BangTex 双引擎预览与内置 AI Agent 规范自动遵循。
-- **Overleaf**：将本仓库打包为 `.zip` 上传至 Overleaf，在左上角 **Menu -> Compiler** 选择 **`XeLaTeX`**、**TeX Live version** 选择 **2023 或更高版本**，点击 Recompile 即可零警告编译。
+- **Overleaf**：将本仓库打包为 `.zip` 上传至 Overleaf，在左上角 **Menu -> Compiler** 选择 **`XeLaTeX`**、**TeX Live version** 选择 **2023 或更高版本**，点击 Recompile 编译。
 - **VS Code (LaTeX Workshop)**：在配置中将默认 recipe 设为 `xelatex -> biber -> xelatex -> xelatex` 或 `latexmk (-xelatex)` 即可。
 - **字体自动适配**：
   - Windows：自动使用系统原生 `SimSun`、`SimHei`、`KaiTi`、`FangSong`、`Times New Roman`；
@@ -236,32 +255,38 @@ latexmk -xelatex -interaction=nonstopmode main.tex
 
 ---
 
-## 编译性能与零警告验证
+## 编译性能与验证
 
-**测试环境基本信息**：
-- **操作系统**：Ubuntu 24.04.4 LTS（Linux x86_64）
-- **处理器（CPU）**：AMD EPYC 7763 64-Core Processor
-- **CPU 主频**：基础主频 2.45 GHz，最高睿频 3.53 GHz（`lscpu` 实测 `CPU max MHz: 3530.49`；TeX 排版为单线程负载）
-- **TeX 环境**：TeX Live 2023（`XeLaTeX` / `BangTex 0.1.0` + `Biber 2.19`）
+完整示例使用 `latexmk`、Biber 和 XeLaTeX 或 BangTex，在 Linux 上生成 49 页 PDF。
+从干净目录编译需要 3 遍排版和 1 遍 Biber。论文篇幅、交叉引用、字体和机器负载会影响实际耗时。
 
-在上述环境下，我们对完整 49 页示例论文（`example` 开启）与真实正式写作论文（关闭 `example`，含 6 章中文正文、18 个公式、18 张原生三线表与完整前后置页，共 33 页）进行了全流程实测，全部 8 种模式均达到 **0 Error / 0 Warning / 0 Overfull**：
+在同一台 AMD EPYC 7763 主机上，使用 TeX Live 2023 和 Biber 2.19，
+对 `2e36e99` 与本次修订的示例各交替编译 9 次。下表是命令行平均耗时（秒），
+箭头左侧为修订前，右侧为修订后。复编使用已有辅助文件，单章选择 `Main_Spine/c1`。
 
-| 编译引擎与场景 | 优化前 2021/初版模板（`latexmk` 4 遍） | 49 页完整示例冷全量（`latexmk` 3 遍+Biber） | 33 页正式论文冷全量（关闭 `example`） | 交互快编（全文 / 单章 `\includeonly`） | 编译错误 / 警告 |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **XeLaTeX**（命令行） | 42.49s | **12.36s**（3.44x） | **10.96s** | ~3.6s / ~2.6s | **0 Error / 0 Warning** |
-| **BangTex**（命令行） | 37.81s | **11.22s**（3.37x） | **10.01s** | ~3.4s / ~2.4s | **0 Error / 0 Warning** |
-| **TexBang + BangTex**（含导言区 `.fmt` 缓存与沙箱） | - | **11.61s**（首编含后台预热 1.96s） | **10.36s**（首编含后台预热 1.95s） | 49p：**1.93s** / **0.87s**<br>33p：**1.54s** / **0.72s** | **0 Error / 0 Warning** |
+| 引擎 | 全文冷编译 | 全文单遍复编 | 单章单遍预览 |
+| --- | ---: | ---: | ---: |
+| XeLaTeX | 13.28 → 12.94 | 4.12 → 4.05 | 3.05 → 2.96 |
+| BangTex | 13.08 → 12.94 | 4.00 → 3.91 | 2.91 → 2.81 |
 
-> 正式撰写论文时，请在 `main.tex` 中注释 `example` 选项，优先使用模板内置的 `tabularx` + `booktabs`（三线表）与 `longtable` + `\xjtulongtableconthead`（跨页续表），并保持正文按章 `\include{Main_Spine/...}` 组织；详见 [`AGENTS.md`](AGENTS.md) 第 3 节。
+耗时差异较小。BangTex 冷编译中位数为 12.81 → 12.96 秒。
+保持旧示例内容不变、仅更换文档类时，另 5 组对照中 BangTex 冷编译中位数为 12.12 → 11.91 秒。
+以上数据仅反映测试主机上的耗时，不包含 TexBang 的导言区缓存。
 
-已自动化校验并逐页视觉验收的 7 种编译模式：
-1. `master` 学术型硕士
-2. `master` 专业型硕士（含二级领域）
-3. `master` 专业型硕士（无二级领域，验证无空括号 + `\setengtypeofthesistitle{THESIS}` 覆盖）
-4. `doctor` 学术型博士（含合作导师）
-5. `master,blind` 双盲评审模式（验证全文零个人/导师/委员/时间/地点/评阅人数泄露）
-6. `master,plgck` 查重送检模式（验证目录无声明、正文外冗余页全部省略）
-7. `master,english` 英文正文模式
+本次验证覆盖学术型硕士、专业型硕士（有领域和无领域）、学术型博士、专业型博士、
+双盲、查重、英文正文，以及英文与盲审组合。检查最终排版日志、PDF 书签和目录链接，
+同时核对了跨页关键词脚注、成果信息、符号排序和表格字号。
+
+维护者可在仓库根目录运行以下回归测试。测试使用 Python 3.10 及以上版本和 PyMuPDF，
+所有编译都在临时目录中完成。
+
+```bash
+python3 tests/check_template.py
+python3 tests/check_template.py --engine bangtex
+```
+
+正式写作时，先替换依赖 `example` 的示例章节，再关闭该选项。正文按章使用 `\include`，
+可用 `\includeonly{Main_Spine/c1}` 预览单章。提交前请恢复全文编译。
 
 ---
 
@@ -271,13 +296,15 @@ latexmk -xelatex -interaction=nonstopmode main.tex
 本模板已用纯 LaTeX3 排序 + `longtable` 重写了主要符号表，彻底消除了对 Perl/`xindy` 的外部依赖，在 Overleaf、Windows、Linux 和 TexBang 下直接编译即可生成严格四段排序的符号表。
 
 **Q2：双盲评审（`blind`）还需要注意什么？**  
-开启 `blind` 后，题名页、答辩委员会页、致谢、答辩决议与常规评阅人页均会自动脱敏。但如果你保留了「攻读学位期间取得的研究成果」页，请务必改为手动模式（使用 `\thesisachivements` 并编辑 `Main_Miscellaneous/achievement.tex`），按 [`doc/04-blind-and-plagiarism-checklist.md`](doc/04-blind-and-plagiarism-checklist.md) 隐去作者/导师姓名、检索号、卷期页码、专利号和日期。
+请按[盲审自查清单](doc/04-blind-and-plagiarism-checklist.md)核对发表状态、篇名、刊名、
+手写内容、正文自引、图片、基金编号和 PDF 元数据。若日志提示 `Empty biblist`，
+请检查是否有符合条件且标记为已发表的成果。模板不会改写作者输入的自由文本。
 
 **Q3：正文写作时想加快单次编译预览速度怎么办？**  
 可以在 `main.tex` 中取消 `\includeonly{Main_Spine/c1}` 的注释，仅编译当前正在修改的章节；或使用 [BangTex](https://github.com/BangBangLab/TexBang) 引擎进一步提速。
 
 **Q4：如何在参考文献中正确区分中英文标点？**  
-无需手动改标点！只要在 `References/reference.bib` 中按常规 BibTeX 格式填写，模板会通过 `biblatex-gb7714-2015` 自动识别中英文条目，中文条目输出全角标点与 `，等`，英文条目输出半角标点与 `et al.`。请注意不要在纯英文论文条目中混入中文作者名。
+在 `References/reference.bib` 中按常规 BibTeX 格式填写，模板会通过 `biblatex-gb7714-2015` 自动识别中英文条目，中文条目输出全角标点与 `，等`，英文条目输出半角标点与 `et al.`。请注意不要在纯英文论文条目中混入中文作者名。
 
 ---
 

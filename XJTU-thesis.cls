@@ -42,9 +42,9 @@
 %%% 文档类信息 %%%
 \NeedsTeXFormat{LaTeX2e}
 \RequirePackage{expl3}
-\ProvidesClass{XJTU-thesis}[2026/05/01 2.1.0 Xi'an Jiaotong University Thesis Template (2025 Standard)]
+\ProvidesClass{XJTU-thesis}[2026/12/13 2.2.0 Xi'an Jiaotong University Thesis Template (2025 Standard)]
 \def\xjtuthesis{XJTU-thesis}
-\def\meta@version{2.1.0}
+\def\meta@version{2.2.0}
 \def\metaversion{\meta@version}
 
 
@@ -55,6 +55,7 @@
 \newif\iftyp@bachelor         \typ@bachelorfalse
 \newif\iftyp@master           \typ@masterfalse
 \newif\iftyp@doctor           \typ@doctorfalse
+\newcommand{\xjtudegreechoice}[2]{\iftyp@doctor#1\else#2\fi}
 \newif\ifthesis@blind         \thesis@blindfalse
 \newif\ifthesis@english       \thesis@englishfalse
 \newif\ifthesis@plgck         \thesis@plgckfalse
@@ -180,12 +181,10 @@
 \newcommand{\seq}[2]{#1_1,#1_2,\cdots,#1_#2}
 \newcommand{\iprod}[2]{\langle #1,#2 \rangle}
 
-\ifthesis@english
-  \newcommand{\eqexplain}[1]{\par\noindent where #1\par}
-\else
-  \newcommand{\eqexplain}[1]{\par\noindent 式中：#1\par}
-\fi
-
+% 英文选项仅作用于正文。标题、题注等在实际排版时选择语言。
+\newif\ifxjtu@englishbody
+\newcommand{\xjtu@bodytext}[2]{\ifxjtu@englishbody#2\else#1\fi}
+\newcommand{\eqexplain}[1]{\par\noindent\xjtu@bodytext{式中：}{where }#1\par}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -246,15 +245,24 @@
 
 \setlength{\parindent}{2.1em}
 \setlength{\parskip}{0pt}
-\setlength{\intextsep}{8pt plus 2pt minus 2pt}
-\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
 \setlength{\extrarowheight}{2pt}
 
-\AtBeginDocument{%
-  \setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}%
-  \setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}%
-  \setlength{\abovedisplayshortskip}{6pt plus 2pt minus 1pt}%
-  \setlength{\belowdisplayshortskip}{6pt plus 2pt minus 1pt}%
+% 正文行距已含 linespread，避免 setspace 在进入公式时再次乘以行距倍数。
+\setdisplayskipstretch{1}
+\newcommand{\xjtu@displayskips}{%
+  \abovedisplayskip=.5\baselineskip
+  \belowdisplayskip=\abovedisplayskip
+  \abovedisplayshortskip=\abovedisplayskip
+  \belowdisplayshortskip=\abovedisplayskip
+}
+\AddToHook{cmd/normalsize/after}{\xjtu@displayskips}
+\AddToHook{begindocument/end}{%
+  \xjtu@displayskips
+  \intextsep=.5\baselineskip
+  \textfloatsep=\intextsep
+  \dbltextfloatsep=\intextsep
+  \LTpre=\intextsep
+  \LTpost=\intextsep
 }
 
 \linespread{1.296}
@@ -276,12 +284,9 @@
   % Windows 原生字体
   \setCJKmainfont[AutoFakeBold=2.5,AutoFakeSlant=0.2]{SimSun}
   \setCJKfamilyfont{zhsong}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{SimSun}
-  \newfontfamily{\songti@letter}{SimSun}
   \setCJKsansfont[AutoFakeBold=2.5,AutoFakeSlant=0.2]{SimHei}
   \setCJKfamilyfont{zhhei}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{SimHei}
-  \newfontfamily{\heiti@letter}{SimHei}
   \setCJKfamilyfont{zhkai}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{KaiTi}
-  \newfontfamily{\kaiti@letter}{KaiTi}
   \setCJKfamilyfont{zhfs}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{FangSong}
   \setCJKmonofont[AutoFakeBold=2.5,AutoFakeSlant=0.2]{FangSong}
   \setmainfont{Times New Roman}
@@ -290,12 +295,9 @@
     % macOS 原生字体
     \setCJKmainfont[AutoFakeBold=2.5,AutoFakeSlant=0.2]{Songti SC}
     \setCJKfamilyfont{zhsong}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{Songti SC}
-    \newfontfamily{\songti@letter}{Songti SC}
     \setCJKsansfont[AutoFakeBold=2.5,AutoFakeSlant=0.2]{STHeiti}
     \setCJKfamilyfont{zhhei}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{STHeiti}
-    \newfontfamily{\heiti@letter}{STHeiti}
     \setCJKfamilyfont{zhkai}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{STKaiti}
-    \newfontfamily{\kaiti@letter}{STKaiti}
     \setCJKfamilyfont{zhfs}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{STFangsong}
     \setCJKmonofont[AutoFakeBold=2.5,AutoFakeSlant=0.2]{STFangsong}
     \setmainfont{Times New Roman}
@@ -304,12 +306,9 @@
     \defaultCJKfontfeatures{}
     \setCJKmainfont[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,AutoFakeSlant=0.2]{FandolSong}
     \setCJKfamilyfont{zhsong}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,AutoFakeSlant=0.2]{FandolSong}
-    \newfontfamily{\songti@letter}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold]{FandolSong}
     \setCJKsansfont[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,AutoFakeSlant=0.2]{FandolHei}
     \setCJKfamilyfont{zhhei}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,AutoFakeSlant=0.2]{FandolHei}
-    \newfontfamily{\heiti@letter}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold]{FandolHei}
     \setCJKfamilyfont{zhkai}[Extension=.otf,UprightFont=*-Regular,AutoFakeBold=2.5,AutoFakeSlant=0.2]{FandolKai}
-    \newfontfamily{\kaiti@letter}[Extension=.otf,UprightFont=*-Regular]{FandolKai}
     \setCJKfamilyfont{zhfs}[Extension=.otf,UprightFont=*-Regular,AutoFakeBold=2.5,AutoFakeSlant=0.2]{FandolFang}
     \setCJKmonofont[Extension=.otf,UprightFont=*-Regular,AutoFakeBold=2.5,AutoFakeSlant=0.2]{FandolFang}
     \IfFontExistsTF{XITS-Regular.otf}{%
@@ -416,7 +415,17 @@
 }
 
 %% 输入基本信息 %%
+% 统计直接输入的汉字，标题中的宏和数学内容仍需作者复核。
+\ExplSyntaxOn
+\cs_new_protected:Npn \xjtu@checktitle #1
+  {
+    \regex_count:nnN { [\x{3400}-\x{4DBF}\x{4E00}-\x{9FFF}] } { #1 } \l_tmpa_int
+    \int_compare:nNnT { \l_tmpa_int } > { 35 }
+      { \ClassWarning{XJTU-thesis}{Chinese~title~exceeds~35~Chinese~characters} }
+  }
+\ExplSyntaxOff
 \renewcommand{\title}[2]{%
+  \xjtu@checktitle{#1}%
   \renewcommand{\zh@thetitle}{#1}%
   \renewcommand{\en@thetitle}{#2}%
 }
@@ -529,12 +538,9 @@
 }
 
 %% 页眉变量 %%
-\ifthesis@english
-  \def\display@header{\englishbooktitle~of \en@UNIV}
-\else
-  \def\display@header{\zh@UNIV\chinesebooktitle}
-\fi
-
+\newcommand{\display@header}{%
+  \xjtu@bodytext{\zh@UNIV\chinesebooktitle}{\englishbooktitle~of \en@UNIV}%
+}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -556,11 +562,8 @@
 %%% 算法环境 %%%
 \RequirePackage[chapter]{algorithm}
 \RequirePackage{algpseudocode}
-\ifthesis@english
-  \floatname{algorithm}{Algorithm}
-\else
-  \floatname{algorithm}{算法}
-\fi
+\floatname{algorithm}{\xjtu@bodytext{算法}{Algorithm}}
+
 
 %%% codes %%%
 %%% 代码环境 %%%
@@ -677,6 +680,16 @@
     \lstset{style=xjtu_demo_tex}%
   }{}
 
+  % 通栏表格在源码框外直接排版，避免 minipage 缩窄版心。
+  \newcommand{\xjtu@demo@full}{\input{\xjtu@demo@file}}
+  \lstnewenvironment{texcodefull}{%
+    \lstset{style=xjtu_demo_tex}%
+    \lst@BeginAlsoWriteFile{\xjtu@demo@file}%
+  }{%
+    \lst@EndWriteFile
+    \aftergroup\xjtu@demo@full
+  }
+
   \lstnewenvironment{texcode}[2][]{%
     \lstset{style=xjtu_demo_tex}%
     \lst@BeginAlsoWriteFile{\xjtu@demo@file}%
@@ -717,33 +730,20 @@
   qed=\qedsymbol, headpunct={:},
 ]{style_proof}
 
-\ifthesis@english
-  \declaretheorem[name={Proof},style=style_proof,unnumbered,preheadhook={\setlength{\parindent}{5.4em}}]{proof}
-  \declaretheorem[name={Theorem},style=style_theorem,numberwithin=chapter]{theorem}
-  \declaretheorem[name={Axiom},style=style_theorem,numberwithin=chapter]{axiom}
-  \declaretheorem[name={Corollary},style=style_theorem,numberwithin=chapter]{corollary}
-  \declaretheorem[name={Lemma},style=style_theorem,numberwithin=chapter]{lemma}
-  \declaretheorem[name={Definition},style=style_theorem,numberwithin=chapter]{definition}
-  \declaretheorem[name={Example},style=style_theorem,numberwithin=chapter]{example}
-  \declaretheorem[name={Proposition},style=style_theorem,numberwithin=chapter]{proposition}
-  \declaretheorem[name={Assumption},style=style_theorem,numberwithin=chapter]{assumption}
-  \declaretheorem[name={Remark},style=style_theorem,numberwithin=chapter]{remark}
-  \declaretheorem[name={Problem},style=style_theorem,numberwithin=chapter]{problem}
-  \declaretheorem[name={Conjecture},style=style_theorem,numberwithin=chapter]{conjecture}
-\else
-  \declaretheorem[name={证明},style=style_proof,unnumbered,preheadhook={\setlength{\parindent}{5.1em}}]{proof}
-  \declaretheorem[name={定理},style=style_theorem,numberwithin=chapter]{theorem}
-  \declaretheorem[name={公理},style=style_theorem,numberwithin=chapter]{axiom}
-  \declaretheorem[name={推论},style=style_theorem,numberwithin=chapter]{corollary}
-  \declaretheorem[name={引理},style=style_theorem,numberwithin=chapter]{lemma}
-  \declaretheorem[name={定义},style=style_theorem,numberwithin=chapter]{definition}
-  \declaretheorem[name={例子},style=style_theorem,numberwithin=chapter]{example}
-  \declaretheorem[name={命题},style=style_theorem,numberwithin=chapter]{proposition}
-  \declaretheorem[name={假设},style=style_theorem,numberwithin=chapter]{assumption}
-  \declaretheorem[name={注},style=style_theorem,numberwithin=chapter]{remark}
-  \declaretheorem[name={问题},style=style_theorem,numberwithin=chapter]{problem}
-  \declaretheorem[name={猜想},style=style_theorem,numberwithin=chapter]{conjecture}
-\fi
+% thmtools 在导言区展开 name 选项。将语种选择推迟到环境实际排版时。
+\protected\def\xjtu@theoremname#1#2{\xjtu@bodytext{#1}{#2}}
+\declaretheorem[name={\xjtu@theoremname{证明}{Proof}},style=style_proof,unnumbered,preheadhook={\setlength{\parindent}{\xjtu@bodytext{5.1em}{5.4em}}}]{proof}
+\declaretheorem[name={\xjtu@theoremname{定理}{Theorem}},style=style_theorem,numberwithin=chapter]{theorem}
+\declaretheorem[name={\xjtu@theoremname{公理}{Axiom}},style=style_theorem,numberwithin=chapter]{axiom}
+\declaretheorem[name={\xjtu@theoremname{推论}{Corollary}},style=style_theorem,numberwithin=chapter]{corollary}
+\declaretheorem[name={\xjtu@theoremname{引理}{Lemma}},style=style_theorem,numberwithin=chapter]{lemma}
+\declaretheorem[name={\xjtu@theoremname{定义}{Definition}},style=style_theorem,numberwithin=chapter]{definition}
+\declaretheorem[name={\xjtu@theoremname{例子}{Example}},style=style_theorem,numberwithin=chapter]{example}
+\declaretheorem[name={\xjtu@theoremname{命题}{Proposition}},style=style_theorem,numberwithin=chapter]{proposition}
+\declaretheorem[name={\xjtu@theoremname{假设}{Assumption}},style=style_theorem,numberwithin=chapter]{assumption}
+\declaretheorem[name={\xjtu@theoremname{注}{Remark}},style=style_theorem,numberwithin=chapter]{remark}
+\declaretheorem[name={\xjtu@theoremname{问题}{Problem}},style=style_theorem,numberwithin=chapter]{problem}
+\declaretheorem[name={\xjtu@theoremname{猜想}{Conjecture}},style=style_theorem,numberwithin=chapter]{conjecture}
 
 
 %%% footnote %%%
@@ -793,13 +793,10 @@
     \footnotetext{#1}%
   \endgroup
 }
+% 将说明暂存至关键词排版时。脚注插在 minipage 外、同一行内，跟随整块换页。
+\newcommand{\xjtu@nontermnote}{}
 \newcommand{\abstractnontermnote}[1]{%
-  \begingroup
-    \renewcommand{\thefootnote}{}%
-    \renewcommand{\footnotelayout}{\fontsize{10.5pt}{13pt}\selectfont}%
-    \setlength{\footnotemargin}{0pt}%
-    \footnotetext{#1}%
-  \endgroup
+  \renewcommand{\xjtu@nontermnote}{\abstractfunding{#1}}%
 }
 
 \def\@makefntext#1{%
@@ -934,10 +931,14 @@
 \AtBeginEnvironment{figure}{%
   \def\@floatboxreset{\centering}%
 }
-\AtBeginEnvironment{table}{%
-  \def\@floatboxreset{\centering}%
-  \wuhao
+% setspace 在普通浮动体初始化末尾会再次调用 \normalsize。
+% 只在表格环境内将默认字号绑定为五号，兼容普通浮动和 float 的 [H]。
+\newcommand{\xjtu@tablefont}{%
+  \let\normalsize\wuhao
+  \appto\@floatboxreset{\centering}%
 }
+\AtBeginEnvironment{table}{\xjtu@tablefont}
+\AtBeginEnvironment{table*}{\xjtu@tablefont}
 \AtBeginEnvironment{longtable}{\wuhao}
 
 
@@ -958,8 +959,8 @@
   tableposition  = top,
 }
 
-\captionsetup[figure]{aboveskip=4pt,belowskip=2pt}
-\captionsetup[table]{aboveskip=4pt,belowskip=4pt}
+\captionsetup[figure]{aboveskip=4pt,belowskip=0pt}
+\captionsetup[table]{aboveskip=4pt,belowskip=0pt}
 \captionsetup[sub]{aboveskip=2pt,belowskip=2pt}
 \captionsetup[lstlisting]{labelfont=bf,singlelinecheck=off,aboveskip=4pt,belowskip=4pt}
 
@@ -976,21 +977,12 @@
 }
 \renewcommand{\thealgorithm}{\arabic{chapter}-\arabic{algorithm}}
 
-\ifthesis@english
-  \renewcommand{\figurename}{Figure}
-  \renewcommand{\tablename}{Table}
-  \renewcommand{\listfigurename}{List of Figures}
-  \renewcommand{\listtablename}{List of Tables}
-  \renewcommand{\lstlistingname}{Code}
-  \renewcommand{\listofalgorithms}{List of Algorithms}
-\else
-  \renewcommand{\figurename}{图}
-  \renewcommand{\tablename}{表}
-  \renewcommand{\listfigurename}{图目录}
-  \renewcommand{\listtablename}{表目录}
-  \renewcommand{\lstlistingname}{源码}
-  \renewcommand{\listofalgorithms}{算法列表}
-\fi
+\renewcommand{\figurename}{\xjtu@bodytext{图}{Figure}}
+\renewcommand{\tablename}{\xjtu@bodytext{表}{Table}}
+\renewcommand{\listfigurename}{\xjtu@bodytext{图目录}{List of Figures}}
+\renewcommand{\listtablename}{\xjtu@bodytext{表目录}{List of Tables}}
+\renewcommand{\lstlistingname}{\xjtu@bodytext{源码}{Code}}
+\renewcommand{\listofalgorithms}{\xjtu@bodytext{算法列表}{List of Algorithms}}
 
 
 %%% CROSSREF & HYPERLINK %%%
@@ -1021,6 +1013,36 @@
 
 % Cleveref and its configuration
 \RequirePackage{cleveref}
+% 每个伪代码环境都会重新从第 1 行计数，超链接需区分不同环境。
+\newcounter{xjtualgorithmic}
+\AtBeginEnvironment{algorithmic}{\stepcounter{xjtualgorithmic}}
+\def\theHALG@line{\arabic{xjtualgorithmic}.\arabic{ALG@line}}
+\newcommand{\xjtu@chineserefs}{%
+  \crefformat{chapter}{第~##2##1##3~章}
+  \crefformat{section}{第~##2##1##3~节}
+  \crefformat{subsection}{第~##2##1##3~节}
+  \crefformat{equation}{式~(##2##1##3)}
+  \crefrangeformat{equation}{式~(##3##1##4)$\sim$(##5##2##6)}
+  \crefmultiformat{equation}{式~(##2##1##3)}{与式~(##2##1##3)}{，式~(##2##1##3)}{与式~(##2##1##3)}
+  \crefname{figure}{图}{图}
+  \crefname{subfigure}{子图}{子图}
+  \crefname{table}{表}{表}
+  \crefname{subtable}{子表}{子表}
+  \crefname{algorithm}{算法}{算法}
+  \crefname{listing}{源码}{源码}
+  \crefname{proof}{证明}{证明}
+  \crefname{theorem}{定理}{定理}
+  \crefname{axiom}{公理}{公理}
+  \crefname{corollary}{推论}{推论}
+  \crefname{lemma}{引理}{引理}
+  \crefname{definition}{定义}{定义}
+  \crefname{example}{例子}{例子}
+  \crefname{proposition}{命题}{命题}
+  \crefname{assumption}{假设}{假设}
+  \crefname{remark}{注}{注}
+  \crefname{problem}{问题}{问题}
+  \crefname{conjecture}{猜想}{猜想}
+}
 \ifthesis@english
   \crefname{figure}{Figure}{Figures}
   \crefname{subfigure}{Sub-figure}{Sub-figures}
@@ -1041,30 +1063,7 @@
   \crefname{problem}{Problem}{Problems}
   \crefname{conjecture}{Conjecture}{Conjectures}
 \else
-  \crefformat{chapter}{第~#2#1#3~章}
-  \crefformat{section}{第~#2#1#3~节}
-  \crefformat{subsection}{第~#2#1#3~节}
-  \crefformat{equation}{式~(#2#1#3)}
-  \crefrangeformat{equation}{式~(#3#1#4)$\sim$(#5#2#6)}
-  \crefmultiformat{equation}{式~(#2#1#3)}{与式~(#2#1#3)}{，式~(#2#1#3)}{与式~(#2#1#3)}
-  \crefname{figure}{图}{图}
-  \crefname{subfigure}{子图}{子图}
-  \crefname{table}{表}{表}
-  \crefname{subtable}{子表}{子表}
-  \crefname{algorithm}{算法}{算法}
-  \crefname{listing}{源码}{源码}
-  \crefname{proof}{证明}{证明}
-  \crefname{theorem}{定理}{定理}
-  \crefname{axiom}{公理}{公理}
-  \crefname{corollary}{推论}{推论}
-  \crefname{lemma}{引理}{引理}
-  \crefname{definition}{定义}{定义}
-  \crefname{example}{例子}{例子}
-  \crefname{proposition}{命题}{命题}
-  \crefname{assumption}{假设}{假设}
-  \crefname{remark}{注}{注}
-  \crefname{problem}{问题}{问题}
-  \crefname{conjecture}{猜想}{猜想}
+  \xjtu@chineserefs
 \fi
 
 \AtBeginDocument{%
@@ -1128,11 +1127,7 @@
 \renewcommand{\thesistitles}{%
   \unless\if@partsw
   \thispagestyle{empty}%
-  \ifthesis@english
-    \pdfbookmark{Title Page (Chinese)}{Title Page (Chinese)}%
-  \else
-    \pdfbookmark{题名页}{Title Page (Chinese)}%
-  \fi
+  \pdfbookmark{题名页}{Title Page (Chinese)}%
   \ifthesis@blind
     \renewcommand{\zh@theauthor}{}%
     \renewcommand{\zh@theadvisor}{}%
@@ -1160,11 +1155,7 @@
   \end{center}
   \begingroup\pagestyle{empty}\cleardoublepage\endgroup
   \thispagestyle{empty}%
-  \ifthesis@english
-    \pdfbookmark{Title Page (English)}{Title Page (English)}%
-  \else
-    \pdfbookmark{Title Page}{Title Page (English)}%
-  \fi
+  \pdfbookmark{Title Page}{Title Page (English)}%
   \parbox[t][0.6cm]{2.5cm}{}%
   \begin{center}
     \sanhao {\bfseries \en@thetitle}\\
@@ -1280,11 +1271,7 @@
   \unless\if@partsw
   \gencommitteelist
   \thispagestyle{empty}%
-  \ifthesis@english
-    \pdfbookmark{Defense Committee}{Defense Committee}%
-  \else
-    \pdfbookmark{答辩委员会}{Defense Committee-zh}%
-  \fi
+  \pdfbookmark{答辩委员会}{Defense Committee-zh}%
   \parbox[t][5mm][t]{\textwidth}{}%
   \begin{center}
     \sanhao \bfseries \chinesedegreename 学位论文答辩委员会
@@ -1311,13 +1298,10 @@
 
 %%% abstract %%%
 %%% 摘要 %%%
-\AtBeginEnvironment{document}{\pagenumbering{Roman}}
+% 前置无页码页与摘要使用不同的 PDF 页锚点。
+\AtBeginEnvironment{document}{\pagenumbering{roman}}
 \newenvironment{chineseabstract}{%
-  \ifthesis@english
-    \pdfbookmark{ABSTRACT (Chinese)}{ABSTRACT (Chinese)}%
-  \else
-    \pdfbookmark{摘~~~~要}{ABSTRACT (Chinese)}%
-  \fi
+  \pdfbookmark{摘~~~~要}{ABSTRACT (Chinese)}%
   \chapter*{摘~~~~要}%
   \hypersetup{bookmarksdepth=-2}%
   \addcontentsline{toc}{chapter}{摘~~~~要}%
@@ -1327,11 +1311,8 @@
 }{\clearpage}
 
 \newenvironment{englishabstract}{%
-  \ifthesis@english
-    \pdfbookmark{ABSTRACT (English)}{ABSTRACT (English)}%
-  \else
-    \pdfbookmark{ABSTRACT}{ABSTRACT (English)}%
-  \fi
+  \let\xjtu@nontermnote\@empty
+  \pdfbookmark{ABSTRACT}{ABSTRACT (English)}%
   \chapter*{ABSTRACT}%
   \hypersetup{bookmarksdepth=-2}%
   \addcontentsline{toc}{chapter}{ABSTRACT}%
@@ -1352,7 +1333,8 @@
     \par\vspace{0.6\baselineskip}%
     \noindent\parbox[t]{\widthof{#2}}{#2}%
     \parbox[t]{\linewidth - \widthof{#2}}{\fontsize{12pt}{15pt}\selectfont #4}%
-  \end{minipage}\par
+  \end{minipage}\xjtu@nontermnote\par
+  \let\xjtu@nontermnote\@empty
 }
 
 \newcommand{\chskeywords}{\fontsize{12pt}{15pt}\selectfont\bfseries 关~~键~~词：}
@@ -1365,7 +1347,7 @@
 \renewcommand{\thesisabstract}{%
   \pagestyle{fancy}%
   \fancyhf{}%
-  \setcounter{page}{1}%
+  \pagenumbering{Roman}%
   \fancyhead[CE]{\fontsize{10.5pt}{12.6pt}\selectfont\display@header}%
   \fancyhead[CO]{\fontsize{10.5pt}{12.6pt}\selectfont\nouppercase\leftmark}%
   \fancyfoot[LE,RO]{\fontsize{9pt}{10.8pt}\selectfont\Roman{page}}%
@@ -1430,7 +1412,9 @@
     \@mkboth{\MakeUppercase\contentsname}{\MakeUppercase\contentsname}%
   }%
   \pdfbookmark{目~~~~录}{CONTENTS-zh}%
+  \edef\xjtu@savedtocdepth{\arabic{tocdepth}}%
   \@starttoc{toc}%
+  \setcounter{tocdepth}{\xjtu@savedtocdepth}%
   \if@restonecol\twocolumn\fi
   \ifthesis@plgck\else
     \vspace{\cftbeforechapskip}%
@@ -1484,7 +1468,7 @@
 
 
 %%% Major Symbols Table (Pure LaTeX3, ZERO xindy dependency) %%%
-%%% 主要符号表（纯 LaTeX3 排序与 longtblr 渲染，无需 xindy，严格四段排序 + 缩进 1 字符） %%%
+%%% 主要符号表（纯 LaTeX3 排序与 longtable 渲染，无需 xindy，严格四段排序 + 缩进 1 字符） %%%
 \ExplSyntaxOn
 \seq_new:N \g_xjtu_sym_grp_i_seq    % 1: Latin Upper (A-Z)
 \seq_new:N \g_xjtu_sym_grp_ii_seq   % 2: Latin Lower (a-z)
@@ -1495,77 +1479,39 @@
 \prop_new:N \g_xjtu_gls_short_prop
 \prop_new:N \g_xjtu_gls_long_prop
 \prop_new:N \g_xjtu_gls_name_prop
-\tl_new:N \l_xjtu_sym_sort_tl
-\tl_new:N \l_xjtu_sym_grp_tl
 \tl_new:N \l_xjtu_sym_table_tl
 \str_new:N \l_xjtu_sym_key_str
 
-% 将希腊字母与常见 LaTeX 符号映射为标准希腊字母表顺序码 (01..24)
+% Unicode 码点顺序与希腊字母表一致。只查首个控制词，不展开数学排版命令。
+\prop_const_from_keyval:Nn \c_xjtu_greek_prop
+  {
+    Alpha=Α,Beta=Β,Gamma=Γ,Delta=Δ,Epsilon=Ε,Zeta=Ζ,Eta=Η,Theta=Θ,
+    Iota=Ι,Kappa=Κ,Lambda=Λ,Mu=Μ,Nu=Ν,Xi=Ξ,Omicron=Ο,Pi=Π,
+    Rho=Ρ,Sigma=Σ,Tau=Τ,Upsilon=Υ,Phi=Φ,Chi=Χ,Psi=Ψ,Omega=Ω,
+    alpha=α,beta=β,gamma=γ,delta=δ,epsilon=ε,zeta=ζ,eta=η,theta=θ,
+    iota=ι,kappa=κ,lambda=λ,mu=μ,nu=ν,xi=ξ,omicron=ο,pi=π,
+    rho=ρ,sigma=σ,tau=τ,upsilon=υ,phi=φ,chi=χ,psi=ψ,omega=ω,
+    varepsilon=ε,vartheta=θ,varkappa=κ,varpi=π,varrho=ρ,varsigma=σ,varphi=φ
+  }
+\seq_new:N \l_xjtu_sym_parts_seq
 \cs_new_protected:Npn \xjtu_sym_normalize_key:Nn #1 #2
   {
-    \str_set:Nx #1 { \tl_to_str:n { #2 } }
-    \str_replace_all:Nnn #1 { $ } { }
-    \str_replace_all:Nnn #1 { \ensuremath } { }
-    \str_replace_all:Nnn #1 { { } { }
-    \str_replace_all:Nnn #1 { } } { }
-    % 希腊大写映射（注意在清理空格之前替换，以匹配 \tl_to_str 控制词尾随空格）
-    \str_replace_all:Nnn #1 { \Alpha }   { 01 }
-    \str_replace_all:Nnn #1 { \Beta }    { 02 }
-    \str_replace_all:Nnn #1 { \Gamma }   { 03 }
-    \str_replace_all:Nnn #1 { \Delta }   { 04 }
-    \str_replace_all:Nnn #1 { \Epsilon } { 05 }
-    \str_replace_all:Nnn #1 { \Zeta }    { 06 }
-    \str_replace_all:Nnn #1 { \Eta }     { 07 }
-    \str_replace_all:Nnn #1 { \Theta }   { 08 }
-    \str_replace_all:Nnn #1 { \Iota }    { 09 }
-    \str_replace_all:Nnn #1 { \Kappa }   { 10 }
-    \str_replace_all:Nnn #1 { \Lambda }  { 11 }
-    \str_replace_all:Nnn #1 { \Mu }      { 12 }
-    \str_replace_all:Nnn #1 { \Nu }      { 13 }
-    \str_replace_all:Nnn #1 { \Xi }      { 14 }
-    \str_replace_all:Nnn #1 { \Omicron } { 15 }
-    \str_replace_all:Nnn #1 { \Pi }      { 16 }
-    \str_replace_all:Nnn #1 { \Rho }     { 17 }
-    \str_replace_all:Nnn #1 { \Sigma }   { 18 }
-    \str_replace_all:Nnn #1 { \Tau }     { 19 }
-    \str_replace_all:Nnn #1 { \Upsilon } { 20 }
-    \str_replace_all:Nnn #1 { \Phi }     { 21 }
-    \str_replace_all:Nnn #1 { \Chi }     { 22 }
-    \str_replace_all:Nnn #1 { \Psi }     { 23 }
-    \str_replace_all:Nnn #1 { \Omega }   { 24 }
-    % 希腊小写映射
-    \str_replace_all:Nnn #1 { \varepsilon } { 05 }
-    \str_replace_all:Nnn #1 { \vartheta }   { 08 }
-    \str_replace_all:Nnn #1 { \varpi }      { 16 }
-    \str_replace_all:Nnn #1 { \varrho }     { 17 }
-    \str_replace_all:Nnn #1 { \varsigma }   { 18 }
-    \str_replace_all:Nnn #1 { \varphi }     { 21 }
-    \str_replace_all:Nnn #1 { \alpha }      { 01 }
-    \str_replace_all:Nnn #1 { \beta }       { 02 }
-    \str_replace_all:Nnn #1 { \gamma }      { 03 }
-    \str_replace_all:Nnn #1 { \delta }      { 04 }
-    \str_replace_all:Nnn #1 { \epsilon }    { 05 }
-    \str_replace_all:Nnn #1 { \zeta }       { 06 }
-    \str_replace_all:Nnn #1 { \eta }        { 07 }
-    \str_replace_all:Nnn #1 { \theta }      { 08 }
-    \str_replace_all:Nnn #1 { \iota }       { 09 }
-    \str_replace_all:Nnn #1 { \kappa }      { 10 }
-    \str_replace_all:Nnn #1 { \lambda }     { 11 }
-    \str_replace_all:Nnn #1 { \mu }         { 12 }
-    \str_replace_all:Nnn #1 { \nu }         { 13 }
-    \str_replace_all:Nnn #1 { \xi }         { 14 }
-    \str_replace_all:Nnn #1 { \omicron }    { 15 }
-    \str_replace_all:Nnn #1 { \pi }         { 16 }
-    \str_replace_all:Nnn #1 { \rho }        { 17 }
-    \str_replace_all:Nnn #1 { \sigma }      { 18 }
-    \str_replace_all:Nnn #1 { \tau }        { 19 }
-    \str_replace_all:Nnn #1 { \upsilon }    { 20 }
-    \str_replace_all:Nnn #1 { \phi }        { 21 }
-    \str_replace_all:Nnn #1 { \chi }        { 22 }
-    \str_replace_all:Nnn #1 { \psi }        { 23 }
-    \str_replace_all:Nnn #1 { \omega }      { 24 }
-    \str_replace_all:Nnn #1 { ~ } { }
+    \str_set:Nn #1 { #2 }
+    \str_remove_all:Nn #1 { $ }
+    \str_remove_all:Nn #1 { \ensuremath }
+    \exp_args:NNV \str_remove_all:Nn #1 \c_left_brace_str
+    \exp_args:NNV \str_remove_all:Nn #1 \c_right_brace_str
+    \str_if_eq:eeT { \str_head:N #1 } { \c_backslash_str }
+      {
+        \seq_set_split:NnV \l_xjtu_sym_parts_seq { ~ } #1
+        \seq_pop_left:NN \l_xjtu_sym_parts_seq \l_tmpa_tl
+        \tl_set:Nx \l_tmpa_tl { \str_tail:N \l_tmpa_tl }
+        \prop_get:NVNT \c_xjtu_greek_prop \l_tmpa_tl \l_tmpb_tl
+          { \str_set:Nx #1 { \l_tmpb_tl \seq_use:Nn \l_xjtu_sym_parts_seq {} } }
+      }
+    \str_remove_all:Nn #1 { ~ }
   }
+\cs_generate_variant:Nn \xjtu_sym_normalize_key:Nn { NV }
 
 \cs_new:Npn \xjtu_sym_key_of:nnn #1#2#3 { #1 }
 
@@ -1615,7 +1561,7 @@
   {
     \IfNoValueTF { #4 }
       { \xjtu_sym_normalize_key:Nn \l_xjtu_sym_key_str { #2 } }
-      { \str_set:Nn \l_xjtu_sym_key_str { #4 } }
+      { \xjtu_sym_normalize_key:Nn \l_xjtu_sym_key_str { #4 } }
     \xjtu_sym_push:nVnn { #1 } \l_xjtu_sym_key_str { #2 } { #3 }
   }
 
@@ -1638,17 +1584,20 @@
     \tl_clear:N \l_xjtu_gls_group_tl
     \keys_set:nn { xjtu / glossary } { #2 }
     \prop_gput:NnV \g_xjtu_gls_name_prop { #1 } \l_xjtu_gls_name_tl
-    \tl_if_empty:NTF \l_xjtu_gls_sort_tl
-      { \xjtu_sym_normalize_key:Nn \l_xjtu_sym_key_str { \l_xjtu_gls_name_tl } }
-      { \xjtu_sym_normalize_key:Nn \l_xjtu_sym_key_str { \l_xjtu_gls_sort_tl } }
-    \tl_if_empty:NTF \l_xjtu_gls_group_tl
+    \xjtu_sym_normalize_key:NV \l_xjtu_sym_key_str \l_xjtu_gls_name_tl
+    \tl_if_empty:NT \l_xjtu_gls_group_tl
       {
-        % 自动根据首字符大小写分类至拉丁小写 (2) 或拉丁大写 (1)
-        \regex_match:nVTF { ^[a-z] } \l_xjtu_sym_key_str
+        % 分组依据符号本身，显式 sort 仅控制组内顺序。
+        \tl_set:Nn \l_xjtu_gls_group_tl { 1 }
+        \exp_args:NnV \regex_match:nnT { ^[a-z] } \l_xjtu_sym_key_str
           { \tl_set:Nn \l_xjtu_gls_group_tl { 2 } }
-          { \tl_set:Nn \l_xjtu_gls_group_tl { 1 } }
+        \exp_args:NnV \regex_match:nnT { ^[Α-Ω] } \l_xjtu_sym_key_str
+          { \tl_set:Nn \l_xjtu_gls_group_tl { 3 } }
+        \exp_args:NnV \regex_match:nnT { ^[α-ω] } \l_xjtu_sym_key_str
+          { \tl_set:Nn \l_xjtu_gls_group_tl { 4 } }
       }
-      {}
+    \tl_if_empty:NF \l_xjtu_gls_sort_tl
+      { \xjtu_sym_normalize_key:NV \l_xjtu_sym_key_str \l_xjtu_gls_sort_tl }
     \xjtu_sym_push:VVVV \l_xjtu_gls_group_tl \l_xjtu_sym_key_str \l_xjtu_gls_name_tl \l_xjtu_gls_desc_tl
   }
 
@@ -1745,9 +1694,6 @@
 \newcommand{\thesisglossarylist}{%
   \unless\if@partsw
   \newcommand{\glsmark}{主要符号表}%
-  \ifthesis@english
-    \renewcommand{\glsmark}{Glossary}%
-  \fi
   \pdfbookmark{\glsmark}{Glossary}%
   \fancyfoot[LE,RO]{\fontsize{9pt}{10.8pt}\selectfont\Roman{page}}%
   \chapter*{\glsmark}%
@@ -1772,7 +1718,7 @@
 
 \newcommand{\xchapter}[2]{%
   \renewcommand{\itemi}{#1}%
-  \ifthesis@english
+  \ifxjtu@englishbody
     \renewcommand{\itemi}{#2}%
   \fi
   \stoptocwriting
@@ -1785,7 +1731,7 @@
 
 \newcommand{\xsection}[2]{%
   \renewcommand{\itemi}{#1}%
-  \ifthesis@english
+  \ifxjtu@englishbody
     \renewcommand{\itemi}{#2}%
   \fi
   \stoptocwriting
@@ -1798,7 +1744,7 @@
 
 \newcommand{\xsubsection}[2]{%
   \renewcommand{\itemi}{#1}%
-  \ifthesis@english
+  \ifxjtu@englishbody
     \renewcommand{\itemi}{#2}%
   \fi
   \stoptocwriting
@@ -1814,26 +1760,14 @@
 %%% 正文部分 %%%
 \ExplSyntaxOn
 \RenewDocumentCommand {\thesisbody} { m } {
-  \seq_set_split:Nnn \l_tmpa_seq { , } { #1 }
-  \use:n {
-    \setcounter{page}{1}
-    \pagenumbering{arabic}
-    \fancyfoot[LE,RO]{\fontsize{9pt}{10.8pt}\selectfont\arabic{page}}
-    \pagestyle{fancy}
-    \renewcommand{\chaptermark}[1]{\markboth{{\thechapter}\hspace{0.5em}##1}{}}
-    \hypersetup{bookmarksdepth=-2}
-  }
-  \seq_map_variable:NNn \l_tmpa_seq \i {
-    \use:n {\input{\i}}
-  }
-  \use:n {
-    \pagecheck
-    \hypersetup{bookmarksdepth=2}
-  }
+  \thesisbodybegin
+  \clist_map_inline:nn { #1 } { \input{##1} }
+  \thesisbodyend
 }
 \ExplSyntaxOff
 
 \renewcommand{\thesisbodybegin}{%
+  \ifthesis@english\xjtu@englishbodytrue\fi
   \setcounter{page}{1}%
   \pagenumbering{arabic}%
   \fancyfoot[LE,RO]{\fontsize{9pt}{10.8pt}\selectfont\arabic{page}}%
@@ -1844,6 +1778,8 @@
 
 \renewcommand{\thesisbodyend}{%
   \pagecheck
+  \ifxjtu@englishbody\xjtu@chineserefs\fi
+  \xjtu@englishbodyfalse
   \renewcommand{\chaptermark}[1]{\markboth{##1}{}}%
   \hypersetup{bookmarksdepth=2}%
 }
@@ -1865,9 +1801,6 @@
 
 \newenvironment{acknowledgement}{%
   \newcommand{\thesisacknowledgementstitle}{致~~~~谢}%
-  \ifthesis@english
-    \renewcommand{\thesisacknowledgementstitle}{Acknowledgements}%
-  \fi
   \pdfbookmark{\thesisacknowledgementstitle}{Acknowledgements}%
   \hypersetup{bookmarksdepth=-2}%
   \addcontentsline{toc}{chapter}{致谢}%
@@ -1964,7 +1897,11 @@
   \usebibmacro{volume+number+eid}%
 }
 
+\newif\ifxjtu@achievements
 \AtEveryBibitem{%
+  \ifxjtu@achievements
+    \iffieldequalstr{pubstate}{published}{\clearfield{pubstate}}{}%
+  \fi
   \iffieldequalstr{userd}{chinese}{%
     \def\gbleftbracket{［}%
     \def\gbrightbracket{］\nobreak}%
@@ -1986,9 +1923,6 @@
 \RenewDocumentCommand {\thesisbibliography} { o } {%
   \unless\if@partsw
   \renewcommand{\thesisbibname}{参考文献}%
-  \ifthesis@english
-    \renewcommand{\thesisbibname}{References}%
-  \fi
   \pdfbookmark{\thesisbibname}{References}%
   \hypersetup{bookmarksdepth=-2}%
   \addcontentsline{toc}{chapter}{参考文献}%
@@ -2024,6 +1958,7 @@
 \str_new:N \l_xjtu_app_eng_str
 
 \RenewDocumentCommand {\thesisappendix} { m } {
+  \unless\if@partsw
   \seq_set_split:Nnn \l_tmpa_seq { , } { #1 }
   \int_set:Nn \l_xjtu_app_count_int { \seq_count:N \l_tmpa_seq }
   \int_compare:nNnTF {\l_xjtu_app_count_int} < {2}
@@ -2033,10 +1968,6 @@
   \use:n {
     \newcommand{\appdname}{附录}
     \newcommand{\appdhead}{附~~~~录}
-    \ifthesis@english
-      \renewcommand{\appdname}{Appendix~}
-      \renewcommand{\appdhead}{Appendix}
-    \fi
     \pdfbookmark{\appdname}{Appendix}
     \renewcommand{\chaptermark}[1]{\markboth{\appdhead}{}}
 
@@ -2047,19 +1978,11 @@
     \titleformat{\subsection}[block]
       {\fontsize{14pt}{14pt}\selectfont}{\Alph{chapter}.\arabic{section}.\arabic{subsection}}{3pt}{}
 
-    \ifthesis@english
-      \renewcommand{\thetable}{Appendix~\Alph{chapter}-\arabic{table}}
-      \renewcommand{\theequation}{Appendix~\Alph{chapter}-\arabic{equation}}
-      \renewcommand{\thefigure}{Appendix~\Alph{chapter}-\arabic{figure}}
-      \renewcommand{\thelstlisting}{Appendix~\Alph{chapter}-\arabic{lstlisting}}
-      \renewcommand{\thealgorithm}{Appendix~\Alph{chapter}-\arabic{algorithm}}
-    \else
-      \renewcommand{\thetable}{附录\Alph{chapter}-\arabic{table}}
-      \renewcommand{\theequation}{附录\Alph{chapter}-\arabic{equation}}
-      \renewcommand{\thefigure}{附录\Alph{chapter}-\arabic{figure}}
-      \renewcommand{\thelstlisting}{附录\Alph{chapter}-\arabic{lstlisting}}
-      \renewcommand{\thealgorithm}{附录\Alph{chapter}-\arabic{algorithm}}
-    \fi
+    \renewcommand{\thetable}{附录\Alph{chapter}-\arabic{table}}
+    \renewcommand{\theequation}{附录\Alph{chapter}-\arabic{equation}}
+    \renewcommand{\thefigure}{附录\Alph{chapter}-\arabic{figure}}
+    \renewcommand{\thelstlisting}{附录\Alph{chapter}-\arabic{lstlisting}}
+    \renewcommand{\thealgorithm}{附录\Alph{chapter}-\arabic{algorithm}}
 
     \appendix
     \renewcommand{\thechapter}{\appdname\Alph{chapter}}
@@ -2072,7 +1995,9 @@
   \seq_map_variable:NNn \l_tmpa_seq \i {\use:nn { \input } { { \i } }}
 
   \use:n {
+    % 恢复目录深度的写入需随附录末页一起输出，查重稿可能没有后续页面。
     \resumetocwriting
+    \pagecheck
     \renewcommand{\theequation}{\arabic{equation}}
     \renewcommand{\thechapter}{}
     \renewcommand{\chaptermark}[1]{\markboth{##1}{}}
@@ -2081,6 +2006,7 @@
       {\centering\fontsize{16pt}{16pt}\selectfont\thispagestyle{fancy}}{}{1em}{}
     \hypersetup{bookmarksdepth=2}
   }
+  \fi
 }
 \ExplSyntaxOff
 
@@ -2101,27 +2027,54 @@
 \renewcommand*{\mkbibnamegiven}[1]{\ifitemannotation{highlight}{\textbf{#1}}{#1}}
 \renewcommand*{\mkbibnamefamily}[1]{\ifitemannotation{highlight}{\textbf{#1}}{#1}}
 
+% 独立的盲审列表只渲染白名单字段，既不调用完整著录驱动，也不暴露引用键。
+\ifthesis@blind
+  \DeclareBiblistFilter{xjtublind}{\filter[type=field,filter=journaltitle]}
+  \defbibcheck{xjtublind}{%
+    \ifentrytype{article}{}{\skipentry}%
+    \iffieldundef{title}{\skipentry}{}%
+    \iffieldequalstr{pubstate}{published}{}{\skipentry}%
+  }
+  \defbibenvironment{xjtublind}{\begin{achievelist}}{\end{achievelist}}{\item}
+  \DeclareFieldFormat{xjtublind}{#1}
+  \DeclareBibliographyDriver{xjtublind}{%
+    \printfield[xjtublind]{title}%
+    \setunit{\xjtu@bibperiod}%
+    \printfield[xjtublind]{journaltitle}%
+    \finentry
+  }
+\fi
+
 \RenewDocumentCommand {\thesisachivements} { o } {%
   \ifthesis@plgck\else
   \unless\if@partsw
     \renewcommand{\thesisbibname}{攻读学位期间取得的研究成果}%
-    \ifthesis@english
-      \renewcommand{\thesisbibname}{Achievements}%
-    \fi
+    \pagecheck
     \pdfbookmark{\thesisbibname}{Achievements}%
     \hypersetup{bookmarksdepth=-2}%
+    \chapter*{\thesisbibname}%
+    \chaptermark{\thesisbibname}%
     \addcontentsline{toc}{chapter}{攻读学位期间取得的研究成果}%
     \addcontentsline{toe}{chapter}{Achievements}%
     \hypersetup{bookmarksdepth=2}%
-    \IfNoValueTF {#1} {%
-      \chapter*{\thesisbibname}%
-      \chaptermark{\thesisbibname}%
-      \input{Main_Miscellaneous/achievement.tex}%
+    \IfNoValueTF{#1}{%
+      \ifthesis@blind
+        \InputIfFileExists{Main_Miscellaneous/achievement_blind.tex}{}{%
+          \ClassWarning{XJTU-thesis}{Missing achievement_blind.tex. Blind list left empty}%
+        }%
+      \else
+        \input{Main_Miscellaneous/achievement.tex}%
+      \fi
     }{%
       \begin{refsection}[\xjtu@achbib]
-        \nocite{*}
-        \printbibliography[heading=bibliography,title=\thesisbibname]%
-      \end{refsection}
+        \nocite{*}%
+        \ifthesis@blind
+          \printbiblist[heading=none]{xjtublind}%
+        \else
+          \xjtu@achievementstrue
+          \printbibliography[heading=none]%
+        \fi
+      \end{refsection}%
     }%
     \pagecheck
   \fi
@@ -2135,9 +2088,6 @@
 \renewcommand{\thesisdecision}{%
   \unless\if@partsw
   \newcommand{\thesisdecisiontitle}{答辩委员会会议决议}%
-  \ifthesis@english
-    \renewcommand{\thesisdecisiontitle}{Decision of Defense Committee}%
-  \fi
   \pdfbookmark{\thesisdecisiontitle}{Decision of Defense Committee}%
   \hypersetup{bookmarksdepth=-2}%
   \addcontentsline{toc}{chapter}{答辩委员会会议决议}%
@@ -2145,11 +2095,7 @@
   \hypersetup{bookmarksdepth=2}%
   \chapter*{\sanhao \thesisdecisiontitle}%
   \chaptermark{\thesisdecisiontitle}%
-  \ifthesis@english
-    \fancyhead[CO]{\fontsize{10.5pt}{12.6pt}\selectfont Decision of Defense Committee}%
-  \else
-    \fancyhead[CO]{\fontsize{10.5pt}{12.6pt}\selectfont 答辩委员会决议}%
-  \fi
+  \fancyhead[CO]{\fontsize{10.5pt}{12.6pt}\selectfont 答辩委员会决议}%
   \ifthesis@blind\else
     \input{Main_Miscellaneous/decision.tex}%
   \fi
@@ -2192,9 +2138,6 @@
   \unless\if@partsw
     \genreviewerlist
     \newcommand{\thesisreviewerlisttitle}{常规评阅人名单}%
-    \ifthesis@english
-      \renewcommand{\thesisreviewerlisttitle}{General Reviewers List}%
-    \fi
     \pdfbookmark{\thesisreviewerlisttitle}{General Reviewers List}%
     \chapter*{\sanhao \thesisreviewerlisttitle}%
     \chaptermark{\thesisreviewerlisttitle}%
@@ -2239,9 +2182,6 @@
 \renewcommand{\thesisdeclarations}{%
   \unless\if@partsw
   \newcommand{\thesisoriginalitytitle}{声明}%
-  \ifthesis@english
-    \renewcommand{\thesisoriginalitytitle}{Declarations}%
-  \fi
   \pdfbookmark{\thesisoriginalitytitle}{Declarations}%
   \thispagestyle{empty}%
 

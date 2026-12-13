@@ -1,7 +1,9 @@
 # 西安交通大学学位论文中英文标准翻译对照表
 
 > 来源：西安交通大学研究生院《专业学位（领域）英文标准翻译.pdf》与《学科（专业）英文标准翻译.pdf》。
-> 撰写英文题名页 `\degree`、`\category`、`\subject` 时，请严格优先采用本表中的标准译名。
+> 英文附件未覆盖 2025 目录的所有新增领域。下文标为建议的译名须向学院确认。
+> 两份英文附件均将“皮肤病与性病学”写作 Dermatology and Venereololgy。
+> 本表采用通行拼写 Dermatology and Venereology，填写前请核对学院要求。
 
 ---
 
@@ -81,7 +83,7 @@
 | 21 | 项目管理 | Project Management |
 | 22 | 物流工程 | Logistic Engineering |
 
-> 提示：2025 版专业学位目录新增的细分领域（如人工智能 `Artificial Intelligence`、大数据技术与工程 `Big Data Technology and Engineering`、网络与信息安全 `Network and Information Security`、储能技术 `Energy Storage Technology`、新一代电子信息技术 `New Generation Electronic Information Technology` 等）请结合学院教务最新确认译名填写。
+> 以下为建议译法，英文附件未逐项提供官方译名。2025 版专业学位目录新增的细分领域（如人工智能 `Artificial Intelligence`、大数据技术与工程 `Big Data Technology and Engineering`、网络与信息安全 `Network and Information Security`、储能技术 `Energy Storage Technology`、新一代电子信息技术 `New Generation Electronic Information Technology` 等）请结合学院教务最新确认译名填写。
 
 ### 2.3 工程博士领域英文标准翻译
 

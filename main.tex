@@ -19,7 +19,7 @@
                 % Optional: For English main body
     % blind,    % 可选项：双盲评审模式。自动隐去题名页作者/导师、答辩委员会页人名/时间/地点
                 %        （并显示「（盲审论文以下内容不填写）」）、致谢正文、答辩决议正文、常规评阅人正文与人数
-                %        注意：若使用研究成果页，请自行按 `doc/04-blind-and-plagiarism-checklist.md` 脱敏成果信息
+                %        自动成果仅列 pubstate={published} 的期刊论文篇名及刊名。详见 `doc/04-blind-and-plagiarism-checklist.md`
     % plgck,    % 可选项：查重模式。仅生成摘要至附录（含），图片以草稿框显示，目录与后置页自动省略声明等项
     % fancyemptypage, % 可选项：开启后，奇数页对齐插入的空白页仍显示页眉与页码（题名页与答辩委员会页始终空白）
     % chairnote,      % 可选项：仅草稿核对用，在答辩委员会页第一位委员旁标注「（注：主席）」，终稿打印勿开
@@ -32,7 +32,7 @@
 %% 与 `doc/03-english-standard-translations.md` 填写标准中英文名称。
 
 % 论文标题（中文不超过 35 个汉字；英文注意实词首字母大写规律）
-\title{这是一个不超过三十五个字的关于如何开展某项研究工作的学位论文标题}{Research on a Specific Topic of Engineering and Science in Xi'an Jiaotong University}
+\title{多物理场耦合问题的自适应有限元求解方法研究}{Adaptive Finite Element Methods for Coupled Multiphysics Problems}
 
 % 学位类型与学科 / 类别（领域）设置：
 % 1. 学术型硕士示例（查阅 doc/01-academic-subjects-2025.md 与 doc/03-english-standard-translations.md）：
@@ -115,7 +115,7 @@
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% 注意：根据学校官方《编排顺序》，以下 13 个部分的先后顺序不可调整！
+%% 学校的装订封面另行准备。以下从中英文题名页开始，按规定顺序编排。
 %% 开发撰写阶段可使用 \includeonly 仅编译指定正文小节以提速。
 
 % \includeonly{
@@ -167,7 +167,9 @@
 
 % [10] 攻读学位期间取得的研究成果
 %      [auto] 自动读取 \addachivementresource 指定的 .bib 文件（AUTHOR+an={X=highlight} 自动加粗作者）
-%      不加 [auto] 则读取 Main_Miscellaneous/achievement.tex（盲审时建议改用手写脱敏版）
+%      盲审自动模式只收录明确标注 pubstate={published} 且含篇名和刊名的 @article
+%      不加 [auto] 时，终稿读取 Main_Miscellaneous/achievement.tex
+%      盲审手写模式只读取 Main_Miscellaneous/achievement_blind.tex，请单独核对
 % \thesisachivements
 \thesisachivements[auto]
 

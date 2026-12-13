@@ -176,7 +176,7 @@
 
 非跨页通栏三线表推荐使用 \clist{tabularx} 配合 \clist{\toprule}、\clist{\midrule}、\clist{\bottomrule} 制作：
 
-\begin{texcode}[]{}
+\begin{texcodefull}
     \begin{table}[H]
         \centering
         \caption{标准通栏三线表用法}
@@ -191,7 +191,7 @@
             \bottomrule
         \end{tabularx}
     \end{table}
-\end{texcode}
+\end{texcodefull}
 
 当需要合并多行或多列单元格时，可结合 \clist{\multirow} 与 \clist{\multicolumn} 实现，并使用 \clist{\cmidrule} 添加辅助细线：
 
@@ -199,10 +199,10 @@
 
 在三线表中可以加辅助线，以适应较复杂表格的需要：
 
-\begin{texcode}[]{}
+\begin{texcodefull}
 \begin{table}[H]
   \centering
-  \caption{compare with other approaches}
+  \caption{不同方法的事件抽取指标对比}
   \label{table:methodcompare}
   \begin{tabularx}{\linewidth}{l*{6}{Y}}
     \toprule
@@ -218,14 +218,16 @@
     \bottomrule
   \end{tabularx}
 \end{table}
-\end{texcode}
+\end{texcodefull}
 
 \xsubsection{长表格}{Long Tables}
 
 当表格跨页时，推荐使用原生 \clist{longtable} 配合内置续表宏（\texttt{\textbackslash xjtulongtableconthead} 与 \texttt{\textbackslash xjtulongtablecontfoot}），可严格按学校规范在续页自动显示「表 X-X（续）」并重复表头，且编译速度极快：
 
 \begin{texcodeonly}[]{}
-\begin{longtable}{@{}p{0.30\textwidth}>{\centering\arraybackslash}p{0.34\textwidth}p{0.30\textwidth}@{}}
+\begin{longtable}{@{}p{.30\textwidth}
+  >{\centering\arraybackslash}p{\dimexpr.40\textwidth-4\tabcolsep\relax}
+  p{.30\textwidth}@{}}
   \caption{跨页长三线表示例}\label{tblr:test} \\
   \toprule
   Head & Head & Head \\
@@ -242,8 +244,10 @@
 \end{longtable}
 \end{texcodeonly}
 
-\begin{longtable}{@{}p{0.30\textwidth}>{\centering\arraybackslash}p{0.34\textwidth}p{0.30\textwidth}@{}}
-  \caption{A Long Long Long Long Long Long Long Table}\label{tblr:test} \\
+\begin{longtable}{@{}p{.30\textwidth}
+  >{\centering\arraybackslash}p{\dimexpr.40\textwidth-4\tabcolsep\relax}
+  p{.30\textwidth}@{}}
+  \caption{跨页长三线表示例}\label{tblr:test} \\
   \toprule
   Head & Head & Head \\
   \midrule
@@ -253,7 +257,7 @@
   \xjtulongtablecontfoot{3}
   \endfoot
   \bottomrule
-  \multicolumn{3}{@{}p{\textwidth}@{}}{\footnotesize 注：表格附注采用英文小写字母编号或统一列于表底，此处展示标准三线续表效果。} \\
+  \multicolumn{3}{@{}p{\textwidth}@{}}{\footnotesize \textsuperscript{a} Zeta 为希腊字母表的第六个字母。\quad \textsuperscript{b} Kappa 为第十个字母。} \\
   \endlastfoot
   Head & Head & Head \\
   Alpha & Beta & Gamma \\
